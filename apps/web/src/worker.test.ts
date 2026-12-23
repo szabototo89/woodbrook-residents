@@ -60,6 +60,90 @@ const fetchAsset = vi.fn(async () => new Response('static asset'));
 const environment = { ASSETS: { fetch: fetchAsset } };
 const endpoint = 'https://example.test/api/mobile-content';
 
+test('Worker serves the content editor protocol without exposing a write endpoint', async () => {
+  const response = await worker.fetch(
+    new Request('https://example.test/api/content-editor-mcp', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json, text/event-stream',
+      },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/list',
+        params: {},
+      }),
+    }),
+    environment,
+  );
+  expect(response.headers.get('content-type')).toContain('application/json');
+  const body = await response.json();
+  expect(body.result.tools.map((tool: { name: string }) => tool.name)).toEqual([
+    'get_content_contract',
+    'review_content',
+  ]);
+  expect(fetchAsset).not.toHaveBeenCalled();
+});
+
+test('Worker reviews an edit using the same real Sanity backend as public reads', async () => {
+  const upstream = stubSanity();
+  const response = await worker.fetch(
+    new Request('https://example.test/api/content-editor-mcp', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json, text/event-stream',
+      },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: {
+          name: 'review_content',
+          arguments: {
+            type: 'event',
+            documentId: 'sample',
+            document: { ...results.event[0], sourceName: undefined },
+          },
+        },
+      }),
+    }),
+    environment,
+  );
+  expect((await response.json()).result.structuredContent.valid).toBe(true);
+  expect(upstream).toHaveBeenCalledTimes(6);
+});
+
+test('editor cannot validate a different dataset while claiming the Woodbrook target', async () => {
+  const upstream = stubSanity();
+  const response = await worker.fetch(
+    new Request('https://example.test/api/content-editor-mcp', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json, text/event-stream',
+      },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: {
+          name: 'review_content',
+          arguments: {
+            type: 'event',
+            documentId: 'sample',
+            document: { ...results.event[0], sourceName: undefined },
+          },
+        },
+      }),
+    }),
+    { ...environment, SANITY_DATASET: 'other' },
+  );
+  expect((await response.json()).result.structuredContent.valid).toBe(false);
+  expect(upstream).not.toHaveBeenCalled();
+});
+
 function stubSanity() {
   const fetchMock = vi.fn(
     async (input: string | URL | Request, _init?: RequestInit) => {
@@ -70,7 +154,12 @@ function stubSanity() {
         ?.match(/_type == "([^"]+)"/)?.[1];
       return Response.json({
         result:
-          type && type in results ? Reflect.get(results, type) : undefined,
+          type === 'siteSetting' &&
+          url.searchParams.get('query')?.includes('{_id, slug, relatedProject}')
+            ? [{ _id: 'siteSetting' }]
+            : type && type in results
+              ? Reflect.get(results, type)
+              : undefined,
       });
     },
   );

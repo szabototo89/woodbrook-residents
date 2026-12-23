@@ -2,7 +2,7 @@ import { createClient, type SanityClient } from '@sanity/client';
 import imageUrlBuilder from '@sanity/image-url';
 import { z } from 'zod';
 
-import type { ContentSource } from './contentSource';
+import type { ContentSource, ContentIdentitySnapshot } from './contentSource';
 import {
   eventSchema,
   projectSchema,
@@ -12,6 +12,7 @@ import {
 } from './contentSchemas';
 import type { ContentSnapshot } from './contentTypes';
 import {
+  publishedOnly,
   eventsQuery,
   projectsQuery,
   resourcesQuery,
@@ -477,6 +478,51 @@ export class SanityContentSource implements ContentSource {
 
     const body = sanityEnvelopeSchema.parse(await response.json());
     return body.result;
+  }
+
+  async loadIdentitySnapshot(): Promise<ContentIdentitySnapshot> {
+    const types = [
+      'siteSetting',
+      'update',
+      'project',
+      'event',
+      'survey',
+      'resource',
+    ];
+    const [settings, updates, projects, events, surveys, resources] =
+      await Promise.all(
+        types.map((type) =>
+          this.query(
+            `${type} identity`,
+            `*[_type == "${type}" && ${publishedOnly}]{_id, slug, relatedProject}`,
+          ),
+        ),
+      );
+    const identityRecords = z.array(
+      z.object({
+        _id: z.string().min(1).describe('Published document ID.'),
+        slug: sanitySlug.describe('Existing route slug.'),
+        relatedProject: sanityRelatedProjectId.describe(
+          'Existing related project reference.',
+        ),
+      }),
+    );
+    const identities = (input: unknown) =>
+      identityRecords.parse(input).map((record) => ({
+        documentId: sanityDocumentId.parse(record._id),
+        slug: record.slug,
+        relatedProjectId: record.relatedProject,
+      }));
+    return {
+      siteSettingIds: identityRecords
+        .parse(settings)
+        .map((record) => sanityDocumentId.parse(record._id)),
+      updates: identities(updates),
+      projects: identities(projects),
+      events: identities(events),
+      surveys: identities(surveys),
+      resources: identities(resources),
+    };
   }
 
   async loadSnapshot(): Promise<ContentSnapshot> {

@@ -16,6 +16,7 @@ import { Route as GetInvolvedRouteImport } from './routes/get-involved'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as ApiContentEditorMcpRouteImport } from './routes/api/content-editor-mcp'
 import { Route as ApiMobileContentRouteImport } from './routes/api/mobile-content'
 import { Route as EventsIndexRouteImport } from './routes/events/index'
 import { Route as EventsSlugRouteImport } from './routes/events/$slug'
@@ -61,6 +62,11 @@ const RegisterRoute = RegisterRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiContentEditorMcpRoute = ApiContentEditorMcpRouteImport.update({
+  id: '/api/content-editor-mcp',
+  path: '/api/content-editor-mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiMobileContentRoute = ApiMobileContentRouteImport.update({
@@ -127,6 +133,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/search': typeof SearchRoute
+  '/api/content-editor-mcp': typeof ApiContentEditorMcpRoute
   '/api/mobile-content': typeof ApiMobileContentRoute
   '/events/$slug': typeof EventsSlugRoute
   '/local-info/$slug': typeof LocalInfoSlugRoute
@@ -147,6 +154,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/search': typeof SearchRoute
+  '/api/content-editor-mcp': typeof ApiContentEditorMcpRoute
   '/api/mobile-content': typeof ApiMobileContentRoute
   '/events/$slug': typeof EventsSlugRoute
   '/local-info/$slug': typeof LocalInfoSlugRoute
@@ -168,6 +176,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/search': typeof SearchRoute
+  '/api/content-editor-mcp': typeof ApiContentEditorMcpRoute
   '/api/mobile-content': typeof ApiMobileContentRoute
   '/events/$slug': typeof EventsSlugRoute
   '/local-info/$slug': typeof LocalInfoSlugRoute
@@ -190,6 +199,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/search'
+    | '/api/content-editor-mcp'
     | '/api/mobile-content'
     | '/events/$slug'
     | '/local-info/$slug'
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/search'
+    | '/api/content-editor-mcp'
     | '/api/mobile-content'
     | '/events/$slug'
     | '/local-info/$slug'
@@ -230,6 +241,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/search'
+    | '/api/content-editor-mcp'
     | '/api/mobile-content'
     | '/events/$slug'
     | '/local-info/$slug'
@@ -251,6 +263,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
   SearchRoute: typeof SearchRoute
+  ApiContentEditorMcpRoute: typeof ApiContentEditorMcpRoute
   ApiMobileContentRoute: typeof ApiMobileContentRoute
   EventsSlugRoute: typeof EventsSlugRoute
   LocalInfoSlugRoute: typeof LocalInfoSlugRoute
@@ -313,6 +326,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/content-editor-mcp': {
+      id: '/api/content-editor-mcp'
+      path: '/api/content-editor-mcp'
+      fullPath: '/api/content-editor-mcp'
+      preLoaderRoute: typeof ApiContentEditorMcpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/mobile-content': {
@@ -403,6 +423,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
   SearchRoute: SearchRoute,
+  ApiContentEditorMcpRoute: ApiContentEditorMcpRoute,
   ApiMobileContentRoute: ApiMobileContentRoute,
   EventsSlugRoute: EventsSlugRoute,
   LocalInfoSlugRoute: LocalInfoSlugRoute,
