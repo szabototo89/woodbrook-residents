@@ -1,0 +1,23 @@
+$ bun run build:content-editor && vitest run src/features/content-editor src/worker.test.ts && playwright test --config playwright.content-editor.config.ts
+$ bun scripts/build-content-editor.ts
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/web
+
+
+ Test Files  5 passed (5)
+      Tests  66 passed (66)
+   Start at  14:35:47
+   Duration  424ms (transform 386ms, setup 0ms, import 1.00s, tests 94ms, environment 0ms)
+
+
+Running 5 tests using 1 worker
+
+(node:73901) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/content-editor/review.spec.ts:90:3 › desktop: reviews content and requests a draft through the host (544ms)
+  ✓  2 tests/content-editor/review.spec.ts:90:3 › mobile: reviews content and requests a draft through the host (391ms)
+  ✓  3 tests/content-editor/review.spec.ts:132:1 › invalid content disables saving and renders markup as text (171ms)
+  ✓  4 tests/content-editor/review.spec.ts:149:1 › deletion review offers only the selected deletion action (271ms)
+  ✓  5 tests/content-editor/review.spec.ts:169:1 › applies the initial host theme and safe areas (176ms)
+
+  5 passed (2.0s)

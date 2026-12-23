@@ -8,6 +8,20 @@ export interface ContentSource {
   loadSnapshot(): Promise<ContentSnapshot>;
 }
 
+export type ContentIdentitySnapshot = {
+  siteSetting?: unknown;
+  siteSettingIds?: string[];
+  updates: Array<{ documentId: string; slug: string }>;
+  projects: Array<{ documentId: string; slug: string }>;
+  events: Array<{ documentId: string; slug: string }>;
+  surveys: Array<{
+    documentId: string;
+    slug: string;
+    relatedProjectId?: string;
+  }>;
+  resources: Array<{ documentId: string; slug: string }>;
+};
+
 function findDuplicate(values: string[]) {
   const seen = new Set<string>();
 
@@ -40,9 +54,9 @@ function validateCollectionIdentity(
   }
 }
 
-function validateSnapshotData(input: unknown): ContentSnapshot {
-  const snapshot = contentSnapshotSchema.parse(input);
-
+export function validateContentIdentity(
+  snapshot: ContentIdentitySnapshot,
+): void {
   validateCollectionIdentity('Updates', snapshot.updates);
   validateCollectionIdentity('Projects', snapshot.projects);
   validateCollectionIdentity('Events', snapshot.events);
@@ -62,7 +76,11 @@ function validateSnapshotData(input: unknown): ContentSnapshot {
       `Consultation "${invalidRelation.documentId}" refers to missing project "${invalidRelation.relatedProjectId}".`,
     );
   }
+}
 
+function validateSnapshotData(input: unknown): ContentSnapshot {
+  const snapshot = contentSnapshotSchema.parse(input);
+  validateContentIdentity(snapshot);
   return snapshot;
 }
 

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Woodbrook Content</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: var(--font-sans, system-ui, sans-serif);
+        color: var(--color-text-primary, #213b30);
+        background: var(--color-background-primary, #fafbf8);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 28px;
+      }
+      main {
+        max-width: 860px;
+        margin: auto;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--color-border-primary, #dce5dc);
+      }
+      .mark {
+        background: #204e3a;
+        color: white;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font:
+          28px Georgia,
+          serif;
+      }
+      .brand {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 650;
+      }
+      .subtle {
+        color: var(--color-text-secondary, #617368);
+        font-size: 13px;
+        margin: 5px 0 0;
+        line-height: 1.5;
+      }
+      .badge {
+        display: inline-block;
+        margin-top: 24px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        background: var(--color-background-secondary, #eaf0e8);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      h1 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(26px, 5vw, 36px);
+        margin: 14px 0;
+        overflow-wrap: anywhere;
+      }
+      #validation {
+        padding: 12px 16px;
+        border: 1px solid var(--color-border-primary, #dce5dc);
+        border-radius: 8px;
+        line-height: 1.5;
+        font-size: 14px;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 28px;
+        margin: 24px 0;
+      }
+      dl div {
+        min-width: 0;
+      }
+      dt {
+        font-size: 12px;
+        color: var(--color-text-secondary, #617368);
+        margin-bottom: 6px;
+      }
+      dd {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+      .wide {
+        grid-column: 1 / -1;
+      }
+      button {
+        min-height: 44px;
+        padding: 12px 18px;
+        border-radius: 8px;
+        border: 1px solid var(--color-border-primary, #bdcdbf);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        color: inherit;
+        background: var(--color-background-primary, #fafbf8);
+      }
+      button.primary {
+        background: #204e3a;
+        color: white;
+        border-color: #204e3a;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:focus-visible {
+        outline: 3px solid #91ad9a;
+        outline-offset: 3px;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding-top: 20px;
+        border-top: 1px solid var(--color-border-primary, #dce5dc);
+      }
+      #status {
+        font-size: 13px;
+        min-height: 20px;
+        line-height: 1.5;
+      }
+      footer {
+        padding-top: 10px;
+      }
+      @media (max-width: 520px) {
+        body {
+          padding: 20px 16px;
+        }
+        dl {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 16px;
+        }
+        .actions button {
+          flex: 1 1 100%;
+        }
+      }
+      :root[data-theme='dark'] {
+        --color-text-primary: #e3ebe5;
+        --color-text-secondary: #b0bfb4;
+        --color-background-primary: #19221c;
+        --color-background-secondary: #2b3a2f;
+        --color-border-primary: #435448;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --color-text-primary: #e3ebe5;
+          --color-text-secondary: #b0bfb4;
+          --color-background-primary: #19221c;
+          --color-background-secondary: #2b3a2f;
+          --color-border-primary: #435448;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="mark" aria-hidden="true">W</span>
+        <div>
+          <p class="brand">Woodbrook Content</p>
+          <p class="subtle">Review your changes</p>
+        </div>
+      </header>
+      <span class="badge" id="type">Content review</span>
+      <h1 id="title">Waiting for content</h1>
+      <div id="validation">
+        Your content will appear after the backend checks it.
+      </div>
+      <dl id="fields"></dl>
+      <div class="actions">
+        <button class="primary" id="save" disabled>Save draft</button>
+        <button id="publish" disabled>Publish</button>
+        <button id="delete" disabled hidden>Delete content</button>
+        <button id="edit">Ask for changes</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <footer>
+        <p class="subtle">
+          Changes use your Sanity account permissions. Publishing content and
+          refreshing the public website are separate steps.
+        </p>
+      </footer>
+    </main>
+    <!-- APP_SCRIPT -->
+  </body>
+</html>

@@ -1,5 +1,5 @@
 // Public reads must exclude unpublished documents even with a server token.
-const publishedOnly =
+export const publishedOnly =
   '!(_id in path("drafts.**")) && !(_id in path("versions.**"))';
 
 export const siteSettingQuery = `*[_type == "siteSetting" && ${publishedOnly}][0]{

@@ -1,0 +1,126 @@
+import desktop from './assets/desktop.png';
+import mobile from './assets/mobile.png';
+import context from './assets/c1-context.puml?raw';
+import contextImage from './assets/c1-context.svg';
+import containers from './assets/c2-containers.puml?raw';
+import containersImage from './assets/c2-containers.svg';
+import components from './assets/c3-components.puml?raw';
+import componentsImage from './assets/c3-components.svg';
+
+export const metadata = {
+  title: 'Woodbrook content editing in ChatGPT',
+  status: 'blocked',
+  agent: 'codex',
+  session: '01a2a326-a1a1-7813-afc7-361cd62adc14',
+  worktree:
+    '/Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook',
+  branch: 'szabototo89/chatgpt-plugin-for-woodbrook',
+  commit: '81e3e1b8bd83c704bf94a236c1f1083320f7d130',
+  updatedAt: '2026-12-23T14:37:44Z',
+  summary:
+    'Adds a ChatGPT content workflow with website backend checks and editor-owned Sanity authentication.',
+};
+
+## Goal
+
+Editors create, edit and delete public Woodbrook content from ChatGPT on web or mobile. Each editor connects their own Sanity account. Private issue reports remain outside this workflow.
+
+## Technical changes
+
+Baseline: `57096327e989ac91ae39b0327e65aca92312658f`. Implementation: `81e3e1b8bd83c704bf94a236c1f1083320f7d130`. Integration verification remains blocked by Sanity authentication.
+
+| Area             | Before                                 | After                                                                          | Why                                                   | Code                                                              |
+| ---------------- | -------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------- | ----------------------------------------------------------------- |
+| Backend review   | Public reads only                      | Adds read-only field contracts and candidate reviews                           | Reuse website validation before editor operations     | `apps/web/src/features/content-editor/editorMcp.ts`               |
+| Document rules   | Read schemas accept normalized content | Adapts six Sanity types with strict fields, dates, URLs and image descriptions | Reject invalid candidate data                         | `editorValidation.ts`                                             |
+| Consistency      | Public reads validate full records     | Checks candidate fields and the published identity/reference index             | Allow malformed copy to be repaired or removed safely | `contentSource.ts`, `sanityContentSource.ts`, `editorSnapshot.ts` |
+| Target           | Website source can be configured       | Editor review requires project `ca34quae`, dataset `production`                | Prevent validating a different dataset                | `editorBackend.ts`                                                |
+| ChatGPT workflow | No Woodbrook plugin                    | Adds authenticated Sanity operations and a responsive review card              | Support web and mobile without local processes        | `plugins/woodbrook-content`, `review.ts`, `review.html`           |
+| Public delivery  | Static website and mobile API          | Keeps public delivery unchanged                                                | Publishing and rebuilding remain separate operations  | `apps/web/src/worker.ts`                                          |
+
+The review endpoint has no mutation tools or editor credentials. The plugin workflow requires a backend review before calling Sanity. Sanity separately enforces each editor's permissions and deployed schema. This composition is not a new authorization boundary: Sanity permissions still govern access through other clients. Identity checks and Sanity writes are separate requests, so revision guards protect the edited document but do not lock all routes against concurrent editors.
+
+Draft saves do not publish. A delete unpublishes the selected record, then discards its draft; the workflow reports partial failures. Settings can be edited but cannot be deleted through this workflow. The website needs its normal rebuild after published changes; the mobile API uses its existing cache policy. The review index excludes private reports, drafts and release versions. No production deployment or content changes form part of this implementation.
+
+## Architecture changes
+
+Woodbrook publishes resident information from Sanity Content Lake. Model Context Protocol (MCP) connects ChatGPT to tools. The plugin uses a read-only website review endpoint and the separate Sanity MCP service for authenticated writes.
+
+| Level | Change                                                          | Evidence          |
+| ----- | --------------------------------------------------------------- | ----------------- |
+| C1    | Adds ChatGPT editing and its Sanity service relationship        | Context diagram   |
+| C2    | Adds the plugin and a review route to the existing website host | Container diagram |
+| C3    | Adds document checks, snapshot review and bundled review HTML   | Component diagram |
+
+<PlantUmlDiagram
+  title="C1: Editor connections"
+  source={context}
+  image={contextImage}
+/>
+
+Change: ChatGPT now checks website content and calls Sanity with the editor's identity. Existing public readers remain unchanged context.
+
+<PlantUmlDiagram
+  title="C2: Hosted editing workflow"
+  source={containers}
+  image={containersImage}
+/>
+
+Change: the plugin workflow requests reviews and Sanity writes through ChatGPT. The iframe sends chat requests only. Public delivery remains unchanged.
+
+<PlantUmlDiagram
+  title="C3: Website backend review"
+  source={components}
+  image={componentsImage}
+/>
+
+Change: the endpoint combines strict document checks, the existing content source and shared identity validation. It also supplies review HTML.
+
+## Verification
+
+| Check                      | Result  | Evidence                                                                                                                                                       |
+| -------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TDD and focused regression | PASS    | `test:content-editor`: 66 backend regressions and five browser checks pass; red tests covered missing modules, deletion, duplicate IDs and initial safe areas. |
+| Web unit/static suite      | PASS    | `bun run --cwd apps/web test:unit`: 401 unit and two static tests pass in the normal commit hook; per-file coverage thresholds pass.                           |
+| Repository build           | PASS    | `bun run build` exits 0 across ten apps; `assets/build.txt`.                                                                                                   |
+| Clean-checkout typecheck   | PASS    | Removing the generated review module first reproduced TS2307; `typecheck` now generates it and exits 0.                                                        |
+| Desktop/mobile review      | PASS    | Playwright host harness: 1440 × 1000 and 390 × 844 at 2×; save requests, deletion, unsafe markup, dark theme and safe areas pass.                              |
+| Preview build              | PASS    | Normal static verifier passes 43 HTML files, 31 CMS caches and internal links using labelled, sourced repository fixtures.                                     |
+| Real-content static build  | FAIL    | Fetched main remains `5709632`; published update/event category and date fields still fail validation. Production records remain unchanged.                    |
+| Initial preview attempts   | FAIL    | Empty fixtures lack the required schedule route; Wrangler rejects Vite raw HTML imports. Fixed with sourced fixtures and a generated TypeScript module.        |
+| Live backend review        | PASS    | Preview website and MCP return 200; an unpersisted sample event validates against the real public index; `assets/live-smoke.txt`.                              |
+| Temporary preview          | PASS    | https://woodbrook-chatgpt-01a2a326.shankill.workers.dev; fixture website, real backend index. Final deployed commit is recorded in the PR.                     |
+| Private plugin             | PASS    | Version 0.1.1 saved; manifests, OAuth connection, skill and changed reference read back from Plugin Creator.                                                   |
+| Live Sanity connection     | FAIL    | Connector repeatedly requests authentication without returning document access. No live mutations attempted.                                                   |
+| Native ChatGPT activation  | NOT RUN | Saved plugin tools have not appeared in this session; native ChatGPT web/mobile interaction and live editorial CRUD remain unverified.                         |
+| cmux dev tab               | FAIL    | Dev server uses port 3003 because 3000–3002 are occupied; cmux reports no live socket. Playwright verification remains available.                              |
+| Diagrams and handoff       | PASS    | `docs:check`, `c4:check`, source annotations, image loading, fit and zoom verified at desktop/phone widths.                                                    |
+| Full commit hook           | PASS    | Normal pre-commit hook passes lint, types, unit, browser and E2E checks; 14 cases skipped. `assets/core-commit-checks.txt`.                                    |
+| Initial package hook       | FAIL    | Handoff E2E assumed one blocked document and excluded Blocked from valid first-card statuses. Expectations now follow the catalog.                             |
+
+## Appearance
+
+<AppearanceGallery
+  images={[
+    {
+      src: desktop,
+      title: 'Desktop review',
+      alt: 'Woodbrook content review on desktop',
+      description:
+        'Sample event in a Playwright MCP host harness. Check the draft and publish controls and explicit unsaved status.',
+    },
+    {
+      src: mobile,
+      title: 'Mobile review',
+      alt: 'Woodbrook content review on mobile',
+      description:
+        'Sample event at phone width. Check stacked fields, readable copy and touch controls. This is not a native ChatGPT capture.',
+    },
+  ]}
+/>
+
+## Next steps
+
+[Open the private Woodbrook Content plugin](https://chatgpt.com/plugins/plugins_6b2bd91561208191a9c4e61b7edec667). Version `0.1.1`; release `splugrel_6b2bda7bc5fc8191b2552b6ac85f718e`.
+
+Complete Sanity sign-in and native host activation, then verify editorial CRUD in a controlled test setup. Finish publication in Studio when Sanity reports skipped custom rules. Keep the feature In progress until these checks pass. After normal PR review and production deployment, verify the production review endpoint and update the plugin connection. Refresh the temporary Worker by 30 December 2026; Pages cleanup does not remove standalone Workers.

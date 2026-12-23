@@ -1,0 +1,1794 @@
+apps/web/package.json 9ms (unchanged)
+apps/web/playwright.content-editor.config.ts 12ms (unchanged)
+apps/web/scripts/build-content-editor.ts 6ms (unchanged)
+apps/web/src/features/content-editor/editorBackend.test.ts 4ms (unchanged)
+apps/web/src/features/content-editor/editorBackend.ts 4ms (unchanged)
+apps/web/src/features/content-editor/editorMcp.test.ts 14ms (unchanged)
+apps/web/src/features/content-editor/editorMcp.ts 7ms (unchanged)
+apps/web/src/features/content-editor/editorSnapshot.test.ts 5ms (unchanged)
+apps/web/src/features/content-editor/editorSnapshot.ts 4ms (unchanged)
+apps/web/src/features/content-editor/editorValidation.test.ts 5ms (unchanged)
+apps/web/src/features/content-editor/editorValidation.ts 10ms (unchanged)
+apps/web/src/features/content-editor/review.ts 7ms (unchanged)
+apps/web/src/features/content/contentEnvironmentScripts.test.ts 2ms (unchanged)
+apps/web/src/features/content/contentSource.ts 3ms (unchanged)
+apps/web/src/features/content/contentSourceFactory.ts 2ms (unchanged)
+apps/web/src/features/content/sanityContentSource.test.ts 18ms (unchanged)
+apps/web/src/features/content/sanityContentSource.ts 16ms (unchanged)
+apps/web/src/features/content/sanityQueries.ts 1ms (unchanged)
+apps/web/src/routes/api/content-editor-mcp.ts 1ms (unchanged)
+apps/web/src/worker.test.ts 9ms (unchanged)
+apps/web/src/worker.ts 2ms (unchanged)
+apps/web/tests/content-editor/review.spec.ts 4ms (unchanged)
+apps/web/vite.config.ts 1ms (unchanged)
+$ bun run lint && bun run test
+$ bun run format:check && eslint "apps/*/src/**" "apps/*/tests/**" "apps/sanity-studio/schemaTypes/**" "apps/sanity-studio/components/**" "apps/sanity-studio/*.ts" "apps/laura-studio/schemaTypes/**" "apps/laura-studio/*.ts" scripts && bun run typecheck && bun run --cwd apps/forma-studio-web lint
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+$ bun scripts/app.ts typecheck && bun run typecheck:scripts
+Available projects for "typecheck" (9): dashboard, forma-studio, forma-studio-web, handoffs, laura-faichney-web, laura-studio, mobile, sanity-studio, web
+▶ dashboard: typecheck
+$ tsc --noEmit
+▶ forma-studio: typecheck
+$ tsc --noEmit
+▶ forma-studio-web: typecheck
+$ tsc --noEmit
+▶ handoffs: typecheck
+$ bun run docs:check && tsc --noEmit
+$ bun scripts/check-handoffs.ts
+Validated 31 change-focused handoffs; 6 historical records preserved.
+▶ laura-faichney-web: typecheck
+$ tsc --noEmit
+▶ laura-studio: typecheck
+$ tsc --noEmit
+▶ mobile: typecheck
+$ tsc --build --pretty false && tsc --noEmit --pretty false --project tsconfig.browser.json
+▶ sanity-studio: typecheck
+$ tsc --noEmit
+▶ web: typecheck
+$ bun run build:content-editor && tsc --noEmit
+$ bun scripts/build-content-editor.ts
+$ tsc --noEmit --module esnext --moduleResolution bundler --target es2022 --strict --noImplicitAny --noImplicitOverride --noImplicitReturns --noUncheckedIndexedAccess --skipLibCheck --types bun scripts/app.ts scripts/app.test.ts scripts/list-old-worktrees.ts scripts/list-old-worktrees.test.ts scripts/cloudflare-preview-cleanup.ts scripts/cloudflare-preview-cleanup.test.ts && tsc --noEmit -p scripts/dev
+$ eslint . --max-warnings 0
+$ bun run test:scripts && bun run test:unit && bun run test:browser && bun run test:e2e
+$ bun test scripts/cloudflare-preview-cleanup.test.ts scripts/deploy-forma.test.ts scripts/deploy.test.ts scripts/app.test.ts scripts/list-old-worktrees.test.ts scripts/eslint-laura-offline-tests.test.ts scripts/eslint-named-props-rule.test.ts scripts/eslint-forma-type-safety.test.ts scripts/dev
+bun test v1.4.0 (1381054db)
+
+scripts/app.test.ts:
+(pass) lists workspace apps by folder name [0.17ms]
+(pass) reads scripts for a known app and null for unknown [0.08ms]
+(pass) parses task plus app plus passthrough args [0.08ms]
+(pass) parses --if-present and --env-file flags [0.02ms]
+(pass) rejects missing task [0.04ms]
+(pass) builds inner bun command with env-file in the right position [0.02ms]
+(pass) finds apps that implement a task [0.23ms]
+(pass) parses repeatable --exclude flags [0.03ms]
+(pass) excludes apps from fan-out targets [0.14ms]
+(pass) formats the project list for a fan-out run [0.02ms]
+
+scripts/eslint-laura-offline-tests.test.ts:
+(pass) Laura lint rejects a browser fixture bypass: import { test as browserTest } from '@playwright/test'; [324.26ms]
+(pass) Laura lint rejects a browser fixture bypass: import * as playwright from '@playwright/test'; [1.86ms]
+(pass) Laura lint rejects a browser fixture bypass: import playwright from 'playwright'; [0.90ms]
+(pass) Laura lint rejects a browser fixture bypass: export { test } from '@playwright/test'; [0.93ms]
+(pass) Laura lint rejects a browser fixture bypass: browser.newContext(); [2.00ms]
+(pass) Laura lint rejects a browser fixture bypass: browser['newPage'](); [1.70ms]
+(pass) Laura lint rejects a browser fixture bypass: route.fetch(); [0.91ms]
+(pass) Laura lint rejects a browser fixture bypass: route.continue(); [0.78ms]
+(pass) Laura lint rejects a browser fixture bypass: import('@playwright/test'); [0.69ms]
+(pass) Laura lint permits the offline fixture, device imports and in-page fetch [4.78ms]
+(pass) Laura lint restrictions do not affect other apps [6.77ms]
+(pass) Laura lint also rejects live route fetching inside shared fixtures [2.20ms]
+
+scripts/list-old-worktrees.test.ts:
+(pass) parses porcelain worktree list with branch and prunable flags [0.10ms]
+(pass) parses bare worktrees [0.02ms]
+(pass) defaults to 7 days and parses --days forms [0.07ms]
+(pass) rejects non-positive day counts [0.04ms]
+(pass) rejects unknown flags [0.01ms]
+(pass) detects age strictly older than the cutoff [0.03ms]
+(pass) selects only old worktrees, oldest first, flagging stale entries [0.10ms]
+(pass) excludes the main checkout unless requested [0.02ms]
+(pass) parses cleanup flags [0.02ms]
+(pass) parses repeatable --exclude paths [0.03ms]
+(pass) clean targets never include main, cwd, or excluded paths [0.06ms]
+(pass) stale-only cleanup keeps just stale targets [0.03ms]
+(pass) plans prune+delete for stale targets and remove for healthy ones [0.02ms]
+(pass) builds the wrapper remove command with optional force [0.01ms]
+
+scripts/cloudflare-preview-cleanup.test.ts:
+(pass) parses CLI arguments and rejects unknown flags [0.08ms]
+(pass) uses a single run-start cutoff strictly seven days earlier [0.01ms]
+(pass) classifies production, old previews and newer previews [0.06ms]
+(pass) skips missing or unknown ownership and timestamp data [0.02ms]
+(pass) deletes only old previews and retains production and newer previews [0.37ms]
+(pass) retains a preview created exactly seven days before the run [0.06ms]
+(pass) reports the same candidates in a dry run without deleting [0.18ms]
+(pass) treats an already-deleted deployment as an idempotent skip [0.10ms]
+(pass) records provider-protected aliases as explicit skips [0.08ms]
+(pass) fails the run after a persistent deletion error [0.04ms]
+(pass) keeps processing other apps after one list failure [0.10ms]
+(pass) surfaces authentication failures with actionable guidance [0.04ms]
+(pass) reports an unsupported Worker preview mechanism as a limitation [0.04ms]
+(pass) paginates Pages deployment lists [0.28ms]
+(pass) retries rate limits and uses force when deleting an aliased preview [0.13ms]
+(pass) gives up after bounded retries for transient API errors [0.06ms]
+(pass) does not put the API token in errors [0.06ms]
+(pass) summarises counts, cutoff and decisions without secrets [0.09ms]
+(pass) a repeated run is safe when the old deployment is already gone [0.07ms]
+(pass) validates the inventory and rejects unsafe registrations [0.12ms]
+(pass) the cleanup workflow runs daily, serializes runs and supports dry runs [0.18ms]
+(pass) the checked-in inventory covers every deployed Cloudflare app [0.62ms]
+
+scripts/deploy-forma.test.ts:
+(pass) deploys Forma changes and shared dependency updates from main, with manual reruns [0.11ms]
+(pass) checks and builds Forma before publishing only its static output to the existing project [0.05ms]
+(pass) published Forma content can trigger an isolated rebuild without triggering Laura [0.03ms]
+
+scripts/eslint-named-props-rule.test.ts:
+(pass) named props rule is enabled in the shared config
+(pass) named props rule rejects inline props: function Foo(props: { text: string }) { return <p>{props.text}</p>; } [2.31ms]
+(pass) named props rule rejects inline props: const Foo = (props: { text: string }) => <p>{props.text}</p>; [0.71ms]
+(pass) named props rule rejects inline props: const Foo = function(props: { text: string }) { return <p>{props.text}</p>; }; [0.67ms]
+(pass) named props rule rejects inline props: function Foo({ text }: { text: string }) { return <p>{text}</p>; } [0.57ms]
+(pass) named props rule rejects inline props: function Foo(props: { text?: string } = {}) { return <p>{props.text}</p>; } [0.68ms]
+(pass) named props rule rejects inline props: function Foo(props: BaseProps & { text: string }) { return <p>{props.text}</p>; } [0.63ms]
+(pass) named props rule rejects inline props: function Foo(props: { text: string } | undefined) { return <p>{props?.text}</p>; } [0.65ms]
+(pass) named props rule rejects inline props: function Foo(props: Readonly<{ text: string }>) { return <p>{props.text}</p>; } [0.57ms]
+(pass) named props rule rejects inline props: export default (props: { text: string }) => <p>{props.text}</p>; [0.52ms]
+(pass) named props rule rejects inline props: export default function(props: { text: string }) { return <p>{props.text}</p>; } [0.49ms]
+(pass) named props rule rejects inline props: const parts = { Foo: (props: { text: string }) => <p>{props.text}</p> }; [0.64ms]
+(pass) named props rule rejects inline props: const Foo = memo((props: { text: string }) => <p>{props.text}</p>); [0.47ms]
+(pass) named props rule rejects inline props: const Foo = React.memo((props: { text: string }) => <p>{props.text}</p>); [0.45ms]
+(pass) named props rule rejects inline props: const Foo = memo(forwardRef((props: { text: string }, ref) => <p ref={ref}>{props.text}</p>)); [0.54ms]
+(pass) named props rule rejects inline props: const Foo = forwardRef<HTMLParagraphElement, { text: string }>((props, ref) => <p ref={ref}>{props.text}</p>); [0.48ms]
+(pass) named props rule rejects inline props: const Foo = React.memo<{ text: string }>((props) => <p>{props.text}</p>); [0.41ms]
+(pass) named props rule rejects inline props: const Foo: React.FC<{ text: string }> = (props) => <p>{props.text}</p>; [0.46ms]
+(pass) named props rule rejects inline props: const Foo: FunctionComponent<{ text: string }> = (props) => <p>{props.text}</p>; [0.40ms]
+(pass) named props rule allows named props and unrelated types: type FooProps = { text: string }; function Foo(props: FooProps) { return <p>{props.text}</p>; } [0.53ms]
+(pass) named props rule allows named props and unrelated types: interface FooProps { text: string } const Foo = (props: FooProps) => <p>{props.text}</p>; [0.52ms]
+(pass) named props rule allows named props and unrelated types: function Foo(props: PropsWithChildren<FooProps>) { return <p>{props.text}</p>; } [0.39ms]
+(pass) named props rule allows named props and unrelated types: function Foo(props: FooProps | OtherProps) { return <p />; } [0.43ms]
+(pass) named props rule allows named props and unrelated types: function Foo(props: FooProps = { text: "hello" }) { return <p>{props.text}</p>; } [0.57ms]
+(pass) named props rule allows named props and unrelated types: function Foo(props) { return <p>{props.text}</p>; } [0.51ms]
+(pass) named props rule allows named props and unrelated types: const Foo: React.FC<FooProps> = (props) => <p>{props.text}</p>; [0.40ms]
+(pass) named props rule allows named props and unrelated types: const Foo = forwardRef<HTMLParagraphElement, FooProps>((props, ref) => <p ref={ref}>{props.text}</p>); [0.39ms]
+(pass) named props rule allows named props and unrelated types: function toLabel(props: { text: string }) { return props.text; } [0.28ms]
+(pass) named props rule allows named props and unrelated types: const toLabel = (props: { text: string }) => props.text; [0.27ms]
+(pass) named props rule allows named props and unrelated types: const toLabel = memo((props: { text: string }) => props.text); [0.40ms]
+(pass) named props rule allows named props and unrelated types: function Foo(props: FooProps): { text: string } { return { text: props.text }; } [0.37ms]
+(pass) named props rule allows named props and unrelated types: function Foo(props: FooProps) { const data: { text: string } = props; return <p>{data.text}</p>; } [0.40ms]
+(pass) root ESLint config rejects the requested example [3.15ms]
+
+scripts/eslint-forma-type-safety.test.ts:
+(pass) Forma lint exits nonzero for explicit any [2022.62ms]
+(pass) Forma lint exits nonzero for as any [1232.29ms]
+(pass) Forma lint exits nonzero for any array [1086.82ms]
+(pass) Forma lint exits nonzero for generic any [1042.58ms]
+(pass) Forma lint exits nonzero for unsafe assignment [1047.00ms]
+(pass) Forma lint exits nonzero for unsafe argument [1040.32ms]
+(pass) Forma lint exits nonzero for unsafe return [1047.21ms]
+(pass) Forma lint exits nonzero for unsafe call [1059.65ms]
+(pass) Forma lint exits nonzero for unsafe member [1053.24ms]
+(pass) Forma lint exits nonzero for postfix assertion [1043.32ms]
+(pass) Forma lint exits nonzero for optional-chain assertion [1063.97ms]
+(pass) Forma lint exits nonzero for property assignment assertion [1051.39ms]
+(pass) Forma lint exits nonzero for variable assignment assertion [1061.82ms]
+(pass) Forma lint exits nonzero for compiler suppression [1054.94ms]
+(pass) Forma lint exits nonzero for file suppression [1047.80ms]
+(pass) Forma lint exits nonzero for expected-error bypass [1066.13ms]
+(pass) Forma lint exits nonzero for type assertion bypass [1061.83ms]
+(pass) Forma lint cannot be disabled with an inline suppression [1089.48ms]
+(pass) Forma lint accepts validation, guards and logical negation in src/router.tsx [2125.05ms]
+(pass) Forma lint accepts validation, guards and logical negation in src/features/home/HomePage.test.tsx [2187.86ms]
+(pass) Forma lint accepts validation, guards and logical negation in tests/config.test.ts [2135.93ms]
+(pass) Forma lint accepts validation, guards and logical negation in tests/e2e/home.spec.ts [2172.05ms]
+(pass) Forma lint accepts validation, guards and logical negation in scripts/lighthouse-config.ts [2795.46ms]
+(pass) Forma lint accepts validation, guards and logical negation in vite.config.ts [2136.78ms]
+(pass) Forma lint accepts validation, guards and logical negation in vitest.config.ts [2066.57ms]
+(pass) Forma lint accepts validation, guards and logical negation in playwright.config.ts [2269.84ms]
+(pass) Forma compiler exits nonzero for implicit any [398.78ms]
+(pass) Forma compiler exits nonzero for nullable access [121.58ms]
+(pass) Forma compiler exits nonzero for unchecked index [124.72ms]
+(pass) Forma compiler accepts the same validated and narrowed values [123.48ms]
+(pass) effective strict compiler options cover every maintained TypeScript file [16.04ms]
+(pass) generated routes are ignored while the handwritten router remains linted [1354.18ms]
+(pass) Forma-only type-aware rules do not change another app policy [248.91ms]
+(pass) Forma builds run both quality checks before Vite [0.14ms]
+(pass) repository lint includes the complete Forma lint gate [0.03ms]
+(pass) Forma production build stops before Vite for implicit any [1230.74ms]
+(pass) Forma production build stops before Vite for unsafe API flow [3617.18ms]
+
+scripts/deploy.test.ts:
+(pass) deploy defaults to Sanity with the production public URL [0.10ms]
+(pass) deploy preserves explicit Sanity configuration [0.02ms]
+(pass) deploy rejects the retired Sheets source [0.03ms]
+(pass) deploy rejects an unsupported source before building or publishing [0.01ms]
+
+scripts/dev/noninteractive.test.ts:
+(pass) streams identified logs and stops every owned project when aborted [46.46ms]
+(pass) returns exit code 1 when every project fails to start [23.57ms]
+(pass) keeps the runner alive when one project crashes and another keeps running [334.71ms]
+
+scripts/dev/interactive.test.ts:
+(pass) starts projects after mounting and restores the terminal when the user quits [0.56ms]
+(pass) quits and cleans up on a termination signal [0.28ms]
+(pass) returns a failure status without mounting controls when the terminal cannot start [0.07ms]
+
+scripts/dev/projects.test.ts:
+(pass) inventories every browser project from the issue with a unique id and port [0.10ms]
+(pass) points every project at its own app directory and dev script [2.52ms]
+(pass) checks readiness on every owned port [0.24ms]
+
+scripts/dev/process-manager.test.ts:
+(pass) starts projects concurrently without waiting for an earlier server to become ready [933.10ms]
+(pass) marks a project ready only after its readiness check succeeds [528.80ms]
+(pass) stops one project, frees its port, and starts it again without touching another project [87.62ms]
+(pass) ignores repeated start requests instead of creating duplicate instances [26.25ms]
+(pass) stops the complete process group, including a wrapper and its child server [45.42ms]
+(pass) reports an occupied port without starting or terminating its owner [2.42ms]
+(pass) detects a port owned by an IPv6-only process before spawning [1.96ms]
+(pass) accepts readiness from a server that listens on IPv6 only [24.01ms]
+(pass) keeps startup errors visible and allows a later start after the cause is fixed [47.30ms]
+(pass) marks a project failed when its process exits unexpectedly while others keep running [342.82ms]
+(pass) force kills a project that ignores SIGTERM and still frees its port [434.04ms]
+(pass) bounds retained log history [52.41ms]
+(pass) shows the URL that a project announces when it differs from the assigned port [27.23ms]
+
+scripts/dev/cli.test.ts:
+(pass) opens the interactive list only for a usable terminal [0.08ms]
+(pass) lets an explicit option override terminal detection [0.05ms]
+(pass) rejects unknown options and documents the inventory [0.08ms]
+
+scripts/dev/ui/DevManagerApp.test.tsx:
+An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+(pass) renders project states, URLs and logs, and reacts to keyboard controls [187.56ms]
+
+ 161 pass
+ 0 fail
+ 558 expect() calls
+Ran 161 tests across 14 files. [49.14s]
+$ bun scripts/app.ts test:unit
+Available projects for "test:unit" (9): dashboard, forma-studio, forma-studio-web, handoffs, laura-faichney-web, laura-studio, mobile, sanity-studio, web
+▶ dashboard: test:unit
+$ vitest run --coverage src --exclude 'src/**/*.browser.test.tsx'
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/dashboard
+      Coverage enabled with v8
+
+
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  14:30:01
+   Duration  170ms (transform 89ms, setup 0ms, import 194ms, tests 9ms, environment 0ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   98.48 |    98.14 |     100 |     100 |                   
+ environments      |   97.87 |       98 |     100 |     100 |                   
+  environments.ts  |   97.87 |       98 |     100 |     100 | 127               
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 98.48% ( 65/66 )
+Branches     : 98.14% ( 53/54 )
+Functions    : 100% ( 25/25 )
+Lines        : 100% ( 58/58 )
+================================================================================
+▶ forma-studio: test:unit
+$ vitest run
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/forma-studio
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  14:30:02
+   Duration  1.23s (transform 26ms, setup 0ms, import 1.16s, tests 4ms, environment 0ms)
+
+▶ forma-studio-web: test:unit
+$ vitest run --coverage
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/forma-studio-web
+      Coverage enabled with v8
+
+
+ Test Files  9 passed (9)
+      Tests  78 passed (78)
+   Start at  14:30:03
+   Duration  2.85s (transform 395ms, setup 1.53s, import 1.04s, tests 3.36s, environment 4.44s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   98.54 |    99.07 |   97.82 |   98.47 |                   
+ features/content  |   96.82 |    96.29 |    92.3 |   96.66 |                   
+  fetchContent.ts  |   95.23 |    94.73 |     100 |      95 | 26                
+  pageHead.ts      |       0 |      100 |       0 |       0 | 3                 
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 98.54% ( 135/137 )
+Branches     : 99.07% ( 107/108 )
+Functions    : 97.82% ( 45/46 )
+Lines        : 98.47% ( 129/131 )
+================================================================================
+▶ handoffs: test:unit
+$ vitest run --coverage
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/handoffs
+      Coverage enabled with v8
+
+
+ Test Files  10 passed (10)
+      Tests  73 passed (73)
+   Start at  14:30:06
+   Duration  1.40s (transform 2.26s, setup 0ms, import 4.15s, tests 627ms, environment 1.04s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   99.63 |    98.01 |   98.98 |    99.6 |                   
+ ...ffStructure.ts |   98.59 |    91.83 |      96 |   98.46 | 111               
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 99.63% ( 273/274 )
+Branches     : 98.01% ( 198/202 )
+Functions    : 98.98% ( 98/99 )
+Lines        : 99.6% ( 250/251 )
+================================================================================
+▶ laura-faichney-web: test:unit
+$ vitest run && bun test scripts/*.test.ts
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/inline-styles" without a file extension (vite.config.ts:4:30). Add the file extension
+  - import "./scripts/lauraSnapshot" without a file extension (vite.config.ts:5:35). Add the file extension
+  - import "./lauraSanitySource" without a file extension (scripts/lauraSnapshot.ts:3:59). Add the file extension
+  - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraSnapshot.ts:10:8). Add the file extension
+  - import "./lauraImageAssets" without a file extension (scripts/lauraSnapshot.ts:11:55). Add the file extension
+  - import "../../../shared/lauraPricing" without a file extension (scripts/lauraSanitySource.ts:4:8). Add the file extension
+  - import "./lauraSnapshot" without a file extension (scripts/lauraImageAssets.ts:1:36). Add the file extension
+  - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraSanitySource.ts:23:8). Add the file extension
+  - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraImageAssets.ts:2:31). Add the file extension
+  - import "../src/features/site/heroImageSources" without a file extension (scripts/lauraImageAssets.ts:3:33). Add the file extension
+  - import "./galleryImageSources" without a file extension (src/features/site/heroImageSources.ts:1:50). Add the file extension
+  - import "../../../../../shared/lauraPricing" without a file extension (src/features/site/lauraSanity.ts:1:36). Add the file extension
+  - import "../../app/siteMetadata" without a file extension (src/features/site/lauraSanity.ts:2:32). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/laura-faichney-web
+
+
+ Test Files  18 passed (18)
+      Tests  127 passed (127)
+   Start at  14:30:08
+   Duration  917ms (transform 998ms, setup 0ms, import 3.21s, tests 809ms, environment 1ms)
+
+bun test v1.4.0 (1381054db)
+
+scripts/static-preview.test.ts:
+(pass) serves prerendered collection documents without an SSR backend [0.46ms]
+(pass) compresses text for clients that accept gzip [0.40ms]
+(pass) missing pages return 404 rather than an unrelated fallback page [0.03ms]
+(pass) refuses encoded paths outside the build directory [0.02ms]
+(pass) uses the deployed cache rules for hashed assets, artwork and HTML [0.82ms]
+
+scripts/image-budget.test.ts:
+(pass) brand/laura-faichney-signature-220.webp stays within its transfer budget [0.05ms]
+(pass) decoration/blush-gold-brush.webp stays within its transfer budget
+(pass) decoration/colour-brush.webp stays within its transfer budget
+(pass) artwork/contact-studio-cutout-512.webp stays within its transfer budget
+(pass) decoration/contact-brush-up-left-360.webp stays within its transfer budget
+(pass) mobile Services hero stays within a 40KB delivery budget [0.03ms]
+(pass) used DM Sans weights stay within a 24KB font budget [0.03ms]
+
+scripts/lighthouse-chrome.test.ts:
+(pass) lighthouse chrome flags are CI-safe (no-sandbox, shared memory) [0.05ms]
+(pass) lighthouse passes an explicit chrome path when CHROME_PATH is set [0.02ms]
+(pass) lighthouse omits chrome-path when no path is provided [0.03ms]
+(pass) Lighthouse blocks Sanity downloads on mobile
+(pass) Lighthouse blocks Sanity downloads on desktop
+
+scripts/inline-styles.test.ts:
+(pass) minifies inline styles while preserving public asset URLs and cascade order [0.67ms]
+
+scripts/lighthouse-offline.test.ts:
+(pass) offline audit reports permit local images and unrelated external links [0.05ms]
+(pass) offline audit reports fail even if a Sanity request was blocked: https://cdn.sanity.io/images/project/production/painting.webp [0.04ms]
+(pass) offline audit reports fail even if a Sanity request was blocked: https://project.api.sanity.io/v2025-09-01/data/query/production
+(pass) offline audits require network evidence in the report [0.01ms]
+(pass) standard browser checks block service workers so they cannot bypass image interception [126.69ms]
+
+scripts/lighthouse-config.test.ts:
+(pass) audits every public page and published collection from the build sitemap [0.06ms]
+(pass) requires fast pages and perfect accessibility, best practices and SEO
+(pass) uses the localhost origin registered with the CMS for collection preloading [0.04ms]
+
+scripts/lighthouse-report.test.ts:
+(pass) lighthouse score evaluation passes when every category meets its minimum [0.07ms]
+(pass) lighthouse score evaluation reports each category below its minimum [0.02ms]
+(pass) lighthouse report filenames use a safe name for nested routes [0.03ms]
+(pass) lighthouse retry selection returns only the failing combinations [0.03ms]
+(pass) lighthouse retry selection returns nothing when everything passes
+(pass) lighthouse retry merge replaces retried results and keeps the rest [0.03ms]
+
+ 32 pass
+ 0 fail
+ 56 expect() calls
+Ran 32 tests across 7 files. [145.00ms]
+▶ laura-studio: test:unit
+$ vitest run --coverage
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/laura-studio
+      Coverage enabled with v8
+
+
+ Test Files  5 passed (5)
+      Tests  29 passed (29)
+   Start at  14:30:09
+   Duration  1.32s (transform 214ms, setup 0ms, import 5.31s, tests 18ms, environment 0ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 53/53 )
+Branches     : 100% ( 35/35 )
+Functions    : 100% ( 28/28 )
+Lines        : 100% ( 47/47 )
+================================================================================
+▶ mobile: test:unit
+$ vitest run --coverage
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/mobile
+      Coverage enabled with v8
+
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+Importing from "vitest/environments" is deprecated since Vitest 4.1. Please use "vitest/runtime" instead.
+The Vitest environment lynxTestingEnv defines the "transformMode". This options was deprecated in Vitest 4 and will be removed in the next major version. Please, use "viteEnvironment" instead.
+
+ Test Files  15 passed (15)
+      Tests  70 passed (70)
+   Start at  14:30:11
+   Duration  1.94s (transform 6.93s, setup 5.13s, import 3.94s, tests 581ms, environment 7.38s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    96.7 |    90.11 |   91.12 |   97.56 |                   
+ src               |   96.42 |    76.47 |     100 |     100 |                   
+  App.tsx          |   96.42 |    76.47 |     100 |     100 | 59,71,97-113      
+ src/components    |   98.41 |    93.18 |    90.9 |   98.24 |                   
+  AppHeader.tsx    |   94.73 |      100 |   66.66 |   94.73 | 33                
+  ExternalLink.tsx |     100 |       75 |     100 |     100 | 18-19,21          
+ ...atures/content |   95.36 |    91.94 |   89.85 |   96.46 |                   
+  CardFeed.tsx     |   94.73 |    86.84 |     100 |    97.8 | 20,30             
+  ...ionScreen.tsx |      80 |    76.66 |      50 |      80 | 28,50,67,78-87    
+  DetailScreen.tsx |     100 |    95.65 |     100 |     100 | 60,139            
+  ...nfoScreen.tsx |   95.74 |      100 |   77.77 |   95.55 | 68,82             
+  contentModels.ts |   98.07 |    98.43 |   95.65 |   97.61 | 140               
+  externalUrl.ts   |   96.55 |    84.61 |     100 |     100 | 7-9,36            
+ src/features/help |     100 |       50 |     100 |     100 |                   
+  ...elpScreen.tsx |     100 |       50 |     100 |     100 | 13-33             
+ src/features/home |   97.61 |    91.66 |   83.33 |   97.56 |                   
+  HomeScreen.tsx   |   97.52 |    91.66 |   78.57 |   97.47 | 181,199,263       
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 96.7% ( 645/667 )
+Branches     : 90.11% ( 301/334 )
+Functions    : 91.12% ( 113/124 )
+Lines        : 97.56% ( 600/615 )
+================================================================================
+▶ sanity-studio: test:unit
+$ vitest run --coverage
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/sanity-studio
+      Coverage enabled with v8
+
+
+ Test Files  12 passed (12)
+      Tests  53 passed (53)
+   Start at  14:30:13
+   Duration  1.70s (transform 478ms, setup 0ms, import 13.46s, tests 67ms, environment 1ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   99.36 |    98.48 |     100 |     100 |                   
+ ...dio/components |     100 |    98.21 |     100 |     100 |                   
+  ...ardEditor.tsx |     100 |    98.21 |     100 |     100 | 103               
+ ...io/schemaTypes |   99.17 |    98.68 |     100 |     100 |                   
+  survey.ts        |   94.44 |    92.85 |     100 |     100 | 6                 
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 99.36% ( 156/157 )
+Branches     : 98.48% ( 130/132 )
+Functions    : 100% ( 89/89 )
+Lines        : 100% ( 147/147 )
+================================================================================
+▶ web: test:unit
+$ bun run build:content-editor && vitest run --coverage src --exclude 'src/**/*.browser.test.tsx' --exclude 'src/**/*.static.test.tsx' && vitest run --mode static src/features/search/SearchPage.static.test.tsx src/features/updates/UpdatesPage.static.test.tsx
+$ bun scripts/build-content-editor.ts
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/web
+      Coverage enabled with v8
+
+
+ Test Files  67 passed (67)
+      Tests  401 passed (401)
+   Start at  14:30:15
+   Duration  2.53s (transform 3.54s, setup 0ms, import 7.32s, tests 3.14s, environment 5.54s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   99.12 |    96.42 |     100 |   99.25 |                   
+ src/app           |   98.36 |    94.02 |     100 |   98.36 |                   
+  seoFiles.ts      |     100 |    93.75 |     100 |     100 | 88-106            
+  ...cturedData.ts |   98.46 |       95 |     100 |   98.46 | 35                
+  siteMetadata.ts  |   95.45 |    92.85 |     100 |   95.45 | 22,56             
+ src/components    |   95.76 |    97.53 |     100 |   95.72 |                   
+  ...Analytics.tsx |   94.11 |    94.44 |     100 |   94.11 | 36,50             
+  ...ieConsent.tsx |   94.44 |    95.65 |     100 |   94.33 | 67,81,96          
+ ...atures/account |   99.11 |    95.74 |     100 |     100 |                   
+  ...tailsForm.tsx |   98.71 |    93.54 |     100 |     100 | 50,73-85,106      
+ src/features/auth |   99.42 |    96.47 |     100 |     100 |                   
+  AccountPanel.tsx |     100 |    92.85 |     100 |     100 | 19                
+  AuthPage.tsx     |     100 |    91.66 |     100 |     100 | 32                
+  ...baseForms.tsx |   96.96 |    94.64 |     100 |     100 | 29,35,46          
+ ...atures/content |     100 |    94.83 |     100 |     100 |                   
+  contentSource.ts |     100 |    91.66 |     100 |     100 | 94                
+  ...tentSource.ts |     100 |    91.56 |     100 |     100 | ...39-241,258-260 
+ ...content-editor |     100 |    98.91 |     100 |     100 |                   
+  ...orSnapshot.ts |     100 |    97.56 |     100 |     100 | 138               
+ ...ures/resources |   98.98 |    97.46 |     100 |   98.95 |                   
+  ...ighlights.tsx |     100 |       90 |     100 |     100 | 38                
+  ...InfoSearch.ts |   94.11 |    92.85 |     100 |   93.75 | 24                
+ ...eatures/search |     100 |    95.12 |     100 |     100 |                   
+  SearchPage.tsx   |     100 |    92.85 |     100 |     100 | 25                
+ ...atures/updates |     100 |    96.61 |     100 |     100 |                   
+  UpdatesPage.tsx  |     100 |     93.1 |     100 |     100 | 19                
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 99.12% ( 1251/1262 )
+Branches     : 96.42% ( 918/952 )
+Functions    : 100% ( 437/437 )
+Lines        : 99.25% ( 1196/1205 )
+================================================================================
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/web
+
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+   Start at  14:30:18
+   Duration  390ms (transform 142ms, setup 0ms, import 112ms, tests 308ms, environment 223ms)
+
+$ bun scripts/app.ts test:browser
+Available projects for "test:browser" (3): dashboard, sanity-studio, web
+▶ dashboard: test:browser
+$ vitest run --config vitest.browser.config.ts
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/dashboard
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  14:30:19
+   Duration  1.08s (transform 0ms, setup 0ms, import 317ms, tests 81ms, environment 0ms)
+
+▶ sanity-studio: test:browser
+$ vitest run --config vitest.browser.config.ts
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/sanity-studio
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:30:20
+   Duration  567ms (transform 0ms, setup 0ms, import 63ms, tests 11ms, environment 0ms)
+
+▶ web: test:browser
+$ vitest run --config vitest.browser.config.ts
+
+ RUN  v4.1.11 /Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook/apps/web
+
+
+ Test Files  3 passed (3)
+      Tests  9 passed (9)
+   Start at  14:30:21
+   Duration  1.05s (transform 0ms, setup 0ms, import 383ms, tests 240ms, environment 0ms)
+
+$ bun scripts/app.ts test:e2e
+Available projects for "test:e2e" (7): dashboard, forma-studio-web, handoffs, laura-faichney-web, mobile, sanity-studio, web
+▶ dashboard: test:e2e
+$ bun run build && playwright test
+$ vite build
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 4374 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/assets/styles-CJyAUSAW.css                      190.47 kB │ gzip:  32.52 kB
+dist/client/assets/not-found-i5RsCZif.js                      0.11 kB │ gzip:   0.11 kB
+dist/client/assets/MenuBottomSheet-BkLwFp5S.js                0.48 kB │ gzip:   0.30 kB
+dist/client/assets/_shell.infrastructure.index-BeA4emBq.js    0.62 kB │ gzip:   0.39 kB
+dist/client/assets/_shell.actions.index-CbUgiqed.js           0.68 kB │ gzip:   0.40 kB
+dist/client/assets/_shell.activity.index-Dy4cnWrK.js          0.68 kB │ gzip:   0.41 kB
+dist/client/assets/useDevWarning-CygRFRB3.js                  0.71 kB │ gzip:   0.43 kB
+dist/client/assets/_shell.projects.index-DkWPoa5R.js          0.71 kB │ gzip:   0.44 kB
+dist/client/assets/_shell.overview.index-BokYf8pr.js          0.81 kB │ gzip:   0.46 kB
+dist/client/assets/_shell.templates.index-ChUraKxk.js         0.85 kB │ gzip:   0.48 kB
+dist/client/assets/Stack-B0VqnN4a.js                          1.15 kB │ gzip:   0.64 kB
+dist/client/assets/useScrollLock-vzGjaxUW.js                  1.32 kB │ gzip:   0.62 kB
+dist/client/assets/Kbd-CrwbkE1a.js                            1.61 kB │ gzip:   0.98 kB
+dist/client/assets/environments-acuK33ar.js                   2.47 kB │ gzip:   0.95 kB
+dist/client/assets/TTLIndicator-akkJ9NVL.js                   3.30 kB │ gzip:   1.52 kB
+dist/client/assets/useNavigate-Dxh8D5Sl.js                    6.01 kB │ gzip:   2.62 kB
+dist/client/assets/ListItem-9wBeShZG.js                       9.56 kB │ gzip:   3.62 kB
+dist/client/assets/lazyRouteComponent-DuLNSGLT.js             9.69 kB │ gzip:   4.08 kB
+dist/client/assets/themeProps-DFoo3zTT.js                    10.98 kB │ gzip:   4.33 kB
+dist/client/assets/useAnnounce-Fj9D9AmC.js                   13.58 kB │ gzip:   6.00 kB
+dist/client/assets/Tooltip-CUeaA6kb.js                       17.72 kB │ gzip:   6.40 kB
+dist/client/assets/hooks-EQg1-SWa.js                         21.49 kB │ gzip:   6.30 kB
+dist/client/assets/Heading-CzH2XZ5Z.js                       25.87 kB │ gzip:   7.14 kB
+dist/client/assets/BottomSheet-CQR8IamH.js                   30.35 kB │ gzip:  10.04 kB
+dist/client/assets/_shell.environments._envId-BgOHTC3T.js    40.18 kB │ gzip:  13.40 kB
+dist/client/assets/_shell.environments.index-Co1JQCYQ.js     77.74 kB │ gzip:  25.27 kB
+dist/client/assets/_shell-DbKCmrkX.js                        79.23 kB │ gzip:  24.02 kB
+dist/client/assets/registry-dQt31m9a.js                      88.12 kB │ gzip:  25.51 kB
+dist/client/assets/Link-CPamPoQ5.js                         134.05 kB │ gzip:  34.42 kB
+dist/client/assets/index-Cggu6FY3.js                        384.78 kB │ gzip: 120.56 kB
+
+✓ built in 378ms
+vite v8.3.0 building ssr environment for production...
+transforming...
+✓ 165 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/server/assets/start-B9fHn6HE.js                          0.21 kB │ gzip:  0.17 kB
+dist/server/assets/empty-plugin-adapters-CRmm9IFd.js          0.28 kB │ gzip:  0.18 kB
+dist/server/assets/_shell.infrastructure.index-B-e4BtcT.js    1.19 kB │ gzip:  0.53 kB
+dist/server/assets/_shell.projects.index-COPJSWun.js          1.21 kB │ gzip:  0.58 kB
+dist/server/assets/_shell.actions.index-D-TmqXgG.js           1.22 kB │ gzip:  0.54 kB
+dist/server/assets/_shell.activity.index-0K8uqjn5.js          1.23 kB │ gzip:  0.55 kB
+dist/server/assets/TTLIndicator-CzTqs85x.js                   1.23 kB │ gzip:  0.49 kB
+dist/server/assets/_shell.templates.index-NSGWhPxa.js         1.41 kB │ gzip:  0.61 kB
+dist/server/assets/_shell.overview.index-jbXOSOQc.js          1.53 kB │ gzip:  0.63 kB
+dist/server/assets/_tanstack-start-manifest_v-CcklAxOg.js     4.04 kB │ gzip:  0.93 kB
+dist/server/assets/environments-ZAViB9T9.js                   4.10 kB │ gzip:  1.28 kB
+dist/server/assets/_shell-Cjv8R98B.js                         5.03 kB │ gzip:  1.75 kB
+dist/server/assets/_shell.environments._envId-BQ3mSUQN.js     8.11 kB │ gzip:  2.05 kB
+dist/server/assets/_shell.environments.index-CHPg5VNY.js      9.70 kB │ gzip:  2.50 kB
+dist/server/assets/router-DFun6Bf8.js                        13.39 kB │ gzip:  3.63 kB
+dist/server/server.js                                       237.73 kB │ gzip: 55.12 kB
+
+✓ built in 122ms
+[WebServer] $ vite preview --port 4174 --host "127.0.0.1" --port "4174"
+[WebServer] (node:70562) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 6 workers
+
+(node:70566) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:70563) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:70564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:70567) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:70568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:70565) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [desktop-chromium] › tests/e2e/dashboard.spec.ts:3:1 › environments inventory is the operational home page (424ms)
+  ✓  6 [desktop-chromium] › tests/e2e/dashboard.spec.ts:48:1 › legacy app URLs redirect to environment detail (484ms)
+  ✓  3 [desktop-chromium] › tests/e2e/dashboard.spec.ts:59:1 › sidebar navigates the operational sections (524ms)
+  ✓  5 [desktop-chromium] › tests/e2e/dashboard.spec.ts:15:1 › environment search persists in the URL and clears cleanly (564ms)
+  ✓  4 [desktop-chromium] › tests/e2e/dashboard.spec.ts:70:1 › command palette opens with the keyboard shortcut (571ms)
+  ✓  1 [desktop-chromium] › tests/e2e/dashboard.spec.ts:31:1 › environment detail tabs are deep-linkable with working history (612ms)
+  ✓  7 [desktop-chromium] › tests/e2e/dashboard.spec.ts:88:1 › dashboard skip link receives keyboard focus (213ms)
+(node:70602) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  8 [mobile-chromium] › tests/e2e/layout.mobile.spec.ts:3:1 › dashboard mobile has no horizontal overflow (189ms)
+
+  8 passed (2.3s)
+▶ forma-studio-web: test:e2e
+$ bun run build && playwright test
+$ bun run typecheck && bun run lint && vite build
+$ tsc --noEmit
+$ eslint . --max-warnings 0
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/buildContent" without a file extension (vite.config.ts:4:34). Add the file extension
+  - import "../src/features/content/fetchContent" without a file extension (scripts/buildContent.ts:1:35). Add the file extension
+  - import "./schema" without a file extension (src/features/content/fetchContent.ts:2:35). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/buildContent" without a file extension (vite.config.ts:4:34). Add the file extension
+  - import "../src/features/content/fetchContent" without a file extension (scripts/buildContent.ts:1:35). Add the file extension
+  - import "./schema" without a file extension (src/features/content/fetchContent.ts:2:35). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/buildContent" without a file extension (vite.config.ts:4:34). Add the file extension
+  - import "../src/features/content/fetchContent" without a file extension (scripts/buildContent.ts:1:35). Add the file extension
+  - import "./schema" without a file extension (src/features/content/fetchContent.ts:2:35). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 2168 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2   36.93 kB
+dist/client/assets/styles-BCAapZJp.css                        15.99 kB │ gzip:   3.98 kB
+dist/client/assets/blog-C_viBM_f.js                            2.13 kB │ gzip:   0.79 kB
+dist/client/assets/Card-D_iPn0OY.js                            7.22 kB │ gzip:   3.07 kB
+dist/client/assets/routes-rE5dlmGF.js                          9.69 kB │ gzip:   2.78 kB
+dist/client/assets/index-D_mR92a-.js                         450.15 kB │ gzip: 141.86 kB
+
+✓ built in 207ms
+vite v8.3.0 building ssr environment for production...
+transforming...
+✓ 133 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/server/assets/start-BlGGRRqW.js                         0.21 kB │ gzip:  0.17 kB
+dist/server/assets/empty-plugin-adapters-bn1byaau.js         0.28 kB │ gzip:  0.18 kB
+dist/server/assets/_tanstack-start-manifest_v-Lm7l-DHm.js    0.90 kB │ gzip:  0.39 kB
+dist/server/assets/blog-BXV2e4VA.js                          3.89 kB │ gzip:  1.13 kB
+dist/server/assets/Card-B7Fu_bTX.js                          5.86 kB │ gzip:  1.82 kB
+dist/server/assets/routes-BlhT0AAA.js                       13.24 kB │ gzip:  2.94 kB
+dist/server/assets/router-DTBEEsGL.js                       31.97 kB │ gzip:  9.94 kB
+dist/server/server.js                                      247.27 kB │ gzip: 57.66 kB
+
+✓ built in 49ms
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/buildContent" without a file extension (vite.config.ts:4:34). Add the file extension
+  - import "../src/features/content/fetchContent" without a file extension (scripts/buildContent.ts:1:35). Add the file extension
+  - import "./schema" without a file extension (src/features/content/fetchContent.ts:2:35). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+[prerender] Prerendering pages...
+[prerender] Concurrency: 12
+[prerender] Crawling: /
+[prerender] Crawling: /blog
+[prerender] Prerendered 2 pages:
+[prerender] - /
+[prerender] - /blog
+[WebServer] $ vite preview --port 4178 --host "127.0.0.1" --port "4178"
+[WebServer] (node:70647) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./scripts/buildContent" without a file extension (vite.config.ts:4:34). Add the file extension
+[WebServer]   - import "../src/features/content/fetchContent" without a file extension (scripts/buildContent.ts:1:35). Add the file extension
+[WebServer]   - import "./schema" without a file extension (src/features/content/fetchContent.ts:2:35). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 69 tests using 2 workers
+
+(node:70657) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:70659) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [desktop] › tests/e2e/content-boundary.spec.ts:6:1 › public routes use prerendered content without browser Sanity requests or draft data (287ms)
+  ✓   3 [desktop] › tests/e2e/home.spec.ts:4:1 › home page serves complete prerendered content and working section links (264ms)
+  ✓   4 [desktop] › tests/e2e/home.spec.ts:57:1 › homepage stays within viewport and navigation works on narrow screens (343ms)
+  ✓   5 [desktop] › tests/e2e/home.spec.ts:90:1 › keyboard users can skip navigation and operate FAQs (171ms)
+  ✓   6 [desktop] › tests/e2e/home.spec.ts:110:1 › branding fits and the hero note is readable against a solid background (204ms)
+  ✓   7 [desktop] › tests/e2e/home.spec.ts:152:1 › blog route is prerendered and the menu navigates between the home and guides (403ms)
+  ✓   1 [desktop] › tests/e2e/content-boundary.spec.ts:43:1 › capture the live Sanity-backed pages at high resolution (1.8s)
+  ✓   8 [desktop] › tests/e2e/home.spec.ts:200:1 › navigation controls stay in the header at a 320px phone width (221ms)
+  ✓   9 [desktop] › tests/e2e/home.spec.ts:233:1 › blog category labels have accessible text contrast (159ms)
+  ✓  11 [desktop] › tests/e2e/home.spec.ts:291:1 › content and controls remain readable at tablet and small phone widths (127ms)
+  ✓  12 [desktop] › tests/e2e/home.spec.ts:331:1 › the project preview fills the card above a compact summary (198ms)
+  ✓  13 [desktop] › tests/e2e/home.spec.ts:363:1 › the hero note stays compact and its text fits on the smallest phones (177ms)
+  -  14 [desktop] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 320px
+  -  15 [desktop] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 360px
+  -  16 [desktop] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 375px
+  ✓  10 [desktop] › tests/e2e/home.spec.ts:272:1 › work navigation reveals a project and service details are usable (822ms)
+  -  17 [desktop] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 390px
+  -  18 [desktop] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 430px
+  -  19 [desktop] › tests/e2e/mobile-design.spec.ts:82:1 › mobile navigation stays reachable on a short landscape screen
+  -  20 [desktop] › tests/e2e/mobile-design.spec.ts:112:1 › journal guides remain readable and contact stays reachable on a small phone
+  ✓  21 [desktop] › tests/e2e/shared-ui.spec.ts:31:1 › both pages retain shared landmarks, focus, heading hierarchy and equivalent action styling (224ms)
+  ✓  22 [desktop] › tests/e2e/shared-ui.spec.ts:70:1 › service and journal disclosures keep keyboard behavior while FAQs stay exclusive (2.2s)
+(node:70825) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  24 [mobile] › tests/e2e/content-boundary.spec.ts:6:1 › public routes use prerendered content without browser Sanity requests or draft data (313ms)
+  -  25 [mobile] › tests/e2e/content-boundary.spec.ts:43:1 › capture the live Sanity-backed pages at high resolution
+  ✓  26 [mobile] › tests/e2e/home.spec.ts:4:1 › home page serves complete prerendered content and working section links (255ms)
+  ✓  23 [desktop] › tests/e2e/shared-ui.spec.ts:113:1 › capture shared UI on desktop and mobile (3.1s)
+(node:70832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  27 [mobile] › tests/e2e/home.spec.ts:57:1 › homepage stays within viewport and navigation works on narrow screens (702ms)
+  ✓  28 [mobile] › tests/e2e/home.spec.ts:90:1 › keyboard users can skip navigation and operate FAQs (279ms)
+  ✓  29 [mobile] › tests/e2e/home.spec.ts:110:1 › branding fits and the hero note is readable against a solid background (239ms)
+  ✓  31 [mobile] › tests/e2e/home.spec.ts:200:1 › navigation controls stay in the header at a 320px phone width (307ms)
+  ✓  32 [mobile] › tests/e2e/home.spec.ts:233:1 › blog category labels have accessible text contrast (235ms)
+  ✓  30 [mobile] › tests/e2e/home.spec.ts:152:1 › blog route is prerendered and the menu navigates between the home and guides (641ms)
+  ✓  34 [mobile] › tests/e2e/home.spec.ts:291:1 › content and controls remain readable at tablet and small phone widths (242ms)
+  ✓  35 [mobile] › tests/e2e/home.spec.ts:331:1 › the project preview fills the card above a compact summary (241ms)
+  ✓  36 [mobile] › tests/e2e/home.spec.ts:363:1 › the hero note stays compact and its text fits on the smallest phones (289ms)
+  ✓  37 [mobile] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 320px (1.1s)
+  ✓  38 [mobile] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 360px (1.2s)
+  ✓  39 [mobile] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 375px (1.1s)
+  ✓  33 [mobile] › tests/e2e/home.spec.ts:272:1 › work navigation reveals a project and service details are usable (4.5s)
+  ✓  40 [mobile] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 390px (1.1s)
+  ✓  41 [mobile] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 430px (1.1s)
+  ✓  42 [mobile] › tests/e2e/mobile-design.spec.ts:82:1 › mobile navigation stays reachable on a short landscape screen (318ms)
+  ✓  43 [mobile] › tests/e2e/mobile-design.spec.ts:112:1 › journal guides remain readable and contact stays reachable on a small phone (266ms)
+  ✓  44 [mobile] › tests/e2e/shared-ui.spec.ts:31:1 › both pages retain shared landmarks, focus, heading hierarchy and equivalent action styling (320ms)
+  -  46 [mobile] › tests/e2e/shared-ui.spec.ts:113:1 › capture shared UI on desktop and mobile
+(node:70890) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  47 [mobile-safari] › tests/e2e/content-boundary.spec.ts:6:1 › public routes use prerendered content without browser Sanity requests or draft data (590ms)
+  -  48 [mobile-safari] › tests/e2e/content-boundary.spec.ts:43:1 › capture the live Sanity-backed pages at high resolution
+  ✓  49 [mobile-safari] › tests/e2e/home.spec.ts:4:1 › home page serves complete prerendered content and working section links (1.4s)
+  ✓  45 [mobile] › tests/e2e/shared-ui.spec.ts:70:1 › service and journal disclosures keep keyboard behavior while FAQs stay exclusive (2.8s)
+(node:70914) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  50 [mobile-safari] › tests/e2e/home.spec.ts:57:1 › homepage stays within viewport and navigation works on narrow screens (557ms)
+  ✓  51 [mobile-safari] › tests/e2e/home.spec.ts:90:1 › keyboard users can skip navigation and operate FAQs (391ms)
+  ✓  52 [mobile-safari] › tests/e2e/home.spec.ts:110:1 › branding fits and the hero note is readable against a solid background (321ms)
+  ✓  54 [mobile-safari] › tests/e2e/home.spec.ts:200:1 › navigation controls stay in the header at a 320px phone width (376ms)
+  ✓  53 [mobile-safari] › tests/e2e/home.spec.ts:152:1 › blog route is prerendered and the menu navigates between the home and guides (649ms)
+  ✓  55 [mobile-safari] › tests/e2e/home.spec.ts:233:1 › blog category labels have accessible text contrast (272ms)
+  ✓  57 [mobile-safari] › tests/e2e/home.spec.ts:291:1 › content and controls remain readable at tablet and small phone widths (300ms)
+  ✓  58 [mobile-safari] › tests/e2e/home.spec.ts:331:1 › the project preview fills the card above a compact summary (297ms)
+  ✓  59 [mobile-safari] › tests/e2e/home.spec.ts:363:1 › the hero note stays compact and its text fits on the smallest phones (360ms)
+  ✓  60 [mobile-safari] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 320px (560ms)
+  ✓  56 [mobile-safari] › tests/e2e/home.spec.ts:272:1 › work navigation reveals a project and service details are usable (2.2s)
+  ✓  61 [mobile-safari] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 360px (580ms)
+  ✓  63 [mobile-safari] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 390px (585ms)
+  ✓  62 [mobile-safari] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 375px (595ms)
+  ✓  65 [mobile-safari] › tests/e2e/mobile-design.spec.ts:82:1 › mobile navigation stays reachable on a short landscape screen (480ms)
+  ✓  64 [mobile-safari] › tests/e2e/mobile-design.spec.ts:6:3 › mobile actions and service cards have a clear layout at 430px (574ms)
+  ✓  66 [mobile-safari] › tests/e2e/mobile-design.spec.ts:112:1 › journal guides remain readable and contact stays reachable on a small phone (387ms)
+  ✓  67 [mobile-safari] › tests/e2e/shared-ui.spec.ts:31:1 › both pages retain shared landmarks, focus, heading hierarchy and equivalent action styling (404ms)
+  -  69 [mobile-safari] › tests/e2e/shared-ui.spec.ts:113:1 › capture shared UI on desktop and mobile
+  ✓  68 [mobile-safari] › tests/e2e/shared-ui.spec.ts:70:1 › service and journal disclosures keep keyboard behavior while FAQs stay exclusive (1.3s)
+
+  11 skipped
+  58 passed (23.7s)
+▶ handoffs: test:e2e
+$ bun run build && playwright test
+$ bun run docs:check && bun run c4:check && tsc --noEmit && vite build
+$ bun scripts/check-handoffs.ts
+Validated 31 change-focused handoffs; 6 historical records preserved.
+$ bun scripts/generate-c4.ts --check
+C4 model and generated sources agree.
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 2185 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                       0.44 kB │ gzip:   0.27 kB
+dist/assets/live-build-D5j4rAAv.txt                   4.16 kB │ gzip:   0.97 kB
+dist/assets/webkit-rerun-Cmvmkr1E.txt                 5.49 kB │ gzip:   1.43 kB
+dist/assets/footer-mobile-HOswksKX.png                9.13 kB
+dist/assets/playwright-0drTlfDk.txt                  10.06 kB │ gzip:   1.80 kB
+dist/assets/playwright-q6bZ3xFT.txt                  10.38 kB │ gzip:   1.37 kB
+dist/assets/c3-dates-BYP7Ni0a.svg                    10.57 kB │ gzip:   2.48 kB
+dist/assets/footer-desktop-xMivt4B9.png              11.07 kB
+dist/assets/sanity-discovery-7SlqZIic.json           11.14 kB │ gzip:   3.84 kB
+dist/assets/c1-handoffs-B-pfUDb9.svg                 12.35 kB │ gzip:   4.47 kB
+dist/assets/c1-changes-CATM5JWE.svg                  12.58 kB │ gzip:   4.59 kB
+dist/assets/c3-components-CrAIcKa1.svg               13.74 kB │ gzip:   2.95 kB
+dist/assets/c2-containers-BlVriuus.svg               16.62 kB │ gzip:   3.45 kB
+dist/assets/c3-handoffs-hyQcS6-3.svg                 17.66 kB │ gzip:   3.46 kB
+dist/assets/c1-context-DxblIwmz.svg                  18.17 kB │ gzip:   5.45 kB
+dist/assets/c1-context-CkioTBDo.svg                  18.30 kB │ gzip:   5.10 kB
+dist/assets/c1-context-B2-l99Iw.svg                  18.72 kB │ gzip:   5.16 kB
+dist/assets/c2-changes-D3uXKg-u.svg                  18.83 kB │ gzip:   3.73 kB
+dist/assets/c1-context-DIHEk-xV.svg                  19.19 kB │ gzip:   5.63 kB
+dist/assets/c3-components-D5Osk3d_.svg               19.34 kB │ gzip:   3.61 kB
+dist/assets/c2-handoffs-DwBObWqi.svg                 19.86 kB │ gzip:   5.69 kB
+dist/assets/c2-containers-yAasigYx.svg               19.99 kB │ gzip:   5.76 kB
+dist/assets/c2-containers-Btj92lFg.svg               20.32 kB │ gzip:   3.93 kB
+dist/assets/c1-context-BtMMYg22.svg                  20.55 kB │ gzip:   5.89 kB
+dist/assets/c2-containers-CYo4jvPe.svg               20.85 kB │ gzip:   3.91 kB
+dist/assets/c2-containers-7Ys7_oFf.svg               20.92 kB │ gzip:   3.92 kB
+dist/assets/c1-context-BoU6ks16.svg                  21.36 kB │ gzip:   5.94 kB
+dist/assets/c1-copy-BbkJl_Mw.svg                     23.44 kB │ gzip:   5.91 kB
+dist/assets/about-desktop-CHnb11Xg.webp              23.51 kB
+dist/assets/contact-desktop-8A8jRyWi.webp            23.52 kB
+dist/assets/services-desktop-D4yRRhXX.webp           23.57 kB
+dist/assets/c2-containers-CSTcHNvD.svg               23.72 kB │ gzip:   6.41 kB
+dist/assets/c3-copy-rMr26lMb.svg                     23.89 kB │ gzip:   4.41 kB
+dist/assets/c1-content-DsXEqu5M.svg                  25.24 kB │ gzip:   6.13 kB
+dist/assets/c3-components-BcH08y8f.svg               25.34 kB │ gzip:   4.76 kB
+dist/assets/c3-components-BntmDUip.svg               26.62 kB │ gzip:   4.84 kB
+dist/assets/c3-changes-DhP6u_nR.svg                  27.02 kB │ gzip:   5.02 kB
+dist/assets/c2-containers-XF-OKGEf.svg               28.26 kB │ gzip:   7.20 kB
+dist/assets/c3-components-N1whVW15.svg               29.51 kB │ gzip:   5.07 kB
+dist/assets/c3-components-BHDuVxWO.svg               30.20 kB │ gzip:   5.40 kB
+dist/assets/c3-content-g4VefdIR.svg                  30.66 kB │ gzip:   5.33 kB
+dist/assets/c3-components-Dr86r7WY.svg               31.28 kB │ gzip:   5.44 kB
+dist/assets/c3-ui-DjS015SN.svg                       31.51 kB │ gzip:   5.54 kB
+dist/assets/c3-components-COpCaDSR.svg               31.79 kB │ gzip:   5.52 kB
+dist/assets/c3-components-C5pkAV8L.svg               31.98 kB │ gzip:   5.59 kB
+dist/assets/c1-context-ByI_CdjY.svg                  33.69 kB │ gzip:   7.82 kB
+dist/assets/c3-components-BE3E9DqM.svg               33.80 kB │ gzip:   5.42 kB
+dist/assets/c2-containers-dRFaRPgV.svg               34.10 kB │ gzip:   7.60 kB
+dist/assets/c2-containers-C5fdZQgg.svg               34.18 kB │ gzip:   7.98 kB
+dist/assets/c1-context-C3LNilMy.svg                  34.47 kB │ gzip:   7.55 kB
+dist/assets/c3-components-CjFnHBei.svg               36.31 kB │ gzip:   6.06 kB
+dist/assets/c2-copy-CyBibhKX.svg                     36.75 kB │ gzip:   7.98 kB
+dist/assets/repository-build-3lvtM803.txt            39.25 kB │ gzip:   8.78 kB
+dist/assets/c2-containers-DUVTFKSu.svg               39.97 kB │ gzip:   6.37 kB
+dist/assets/c2-content-BWXiDFzQ.svg                  54.73 kB │ gzip:  10.43 kB
+dist/assets/metadata-390-Cdk5MVBv.png                56.55 kB
+dist/assets/c3-components-VXMx52wG.svg               59.92 kB │ gzip:   9.66 kB
+dist/assets/architecture-390-DU6_f_Fz.png            82.68 kB
+dist/assets/mobile-menu-BoPtMpSG.webp                83.41 kB
+dist/assets/precommit-Uq0UK6qk.txt                  104.04 kB │ gzip:  21.72 kB
+dist/assets/architecture-390-Ca9wQCT7.png           109.65 kB
+dist/assets/cloudflare-source-LEe2IJwa.jpg          116.92 kB
+dist/assets/architecture-1440-HNtJiORK.png          119.51 kB
+dist/assets/mobile-CC_EMC3S.png                     136.16 kB
+dist/assets/contact-mobile-BzDsaZt6.webp            139.06 kB
+dist/assets/native-limitation-CB-kWQXi.png          147.99 kB
+dist/assets/sample-mobile-DnyIifZU.png              151.29 kB
+dist/assets/desktop-Dre7DsiM.png                    155.23 kB
+dist/assets/diagram-navigation-CMPhb2Q_.webm        157.41 kB
+dist/assets/handoffs-390-D21iilL_.png               172.65 kB
+dist/assets/technical-390-DXZrUdJY.png              175.09 kB
+dist/assets/metadata-1440-CAflRiG0.png              179.51 kB
+dist/assets/sharing-cover-CFWvRE3x.jpg              202.89 kB
+dist/assets/architecture-1440-_3uzeSRK.png          206.41 kB
+dist/assets/mobile-mIcdy6nG.png                     208.51 kB
+dist/assets/desktop-41GLxdvF.png                    216.89 kB
+dist/assets/login-mobile-CGFdCoj2.png               225.16 kB
+dist/assets/forgot-password-mobile-BASHrtar.png     227.17 kB
+dist/assets/account-mobile-Cm1-C-j6.png             228.33 kB
+dist/assets/handoffs-1440-3VucTK7a.png              237.90 kB
+dist/assets/register-mobile-UR8X9fb7.png            246.65 kB
+dist/assets/register-mobile-B_0prMh8.png            262.66 kB
+dist/assets/login-mobile-D8Y2sfAr.png               274.10 kB
+dist/assets/account-mobile-ja482Moj.png             277.60 kB
+dist/assets/account-desktop-DLdWA8DL.png            281.30 kB
+dist/assets/sample-desktop-DEXPp63V.png             281.93 kB
+dist/assets/account-mobile-CdRG8Bav.png             282.18 kB
+dist/assets/login-desktop-DHm7RLXB.png              297.73 kB
+dist/assets/forgot-password-desktop-BmhA62Fx.png    301.83 kB
+dist/assets/register-desktop-qgDZduwQ.png           325.13 kB
+dist/assets/mobile-i8MN16Zr.png                     328.35 kB
+dist/assets/account-desktop-DPgiDpzx.png            336.97 kB
+dist/assets/login-desktop-CF-kUHni.png              340.72 kB
+dist/assets/register-desktop-Bxy4pFnY.png           344.51 kB
+dist/assets/account-desktop-F3ZIKorb.png            364.55 kB
+dist/assets/technical-1440-CceJkbCY.png             411.45 kB
+dist/assets/mobile-7Cu-MUSD.png                     421.75 kB
+dist/assets/native-article-zHTU2IT4.jpeg            443.61 kB
+dist/assets/native-event-CQnpmfpK.jpeg              447.80 kB
+dist/assets/news-mobile-C-M035gw.png                448.75 kB
+dist/assets/native-home-BkKsPnR_.jpeg               472.49 kB
+dist/assets/mobile-BQ90SDHj.png                     474.11 kB
+dist/assets/desktop-xPAZT_J2.png                    498.27 kB
+dist/assets/mobile-ChWkYWh-.png                     553.90 kB
+dist/assets/desktop-Bgdf2H-D.png                    569.73 kB
+dist/assets/mobile-CY6DVNTB.png                     640.76 kB
+dist/assets/news-desktop-rsK2w9Xs.png               644.70 kB
+dist/assets/mobile-8yKvh7pj.png                     650.49 kB
+dist/assets/desktop-BmXjYMQe.png                    679.90 kB
+dist/assets/before-mural-mobile-K9ix9W-v.png        698.86 kB
+dist/assets/after-mural-mobile-BKS0ZKi9.png         721.46 kB
+dist/assets/services-mobile-BCbRU8_T.webp           745.57 kB
+dist/assets/contact-mobile-DMgROkh4.webp            747.03 kB
+dist/assets/journal-mobile-XpcNv_fm.png             749.91 kB
+dist/assets/about-desktop-D7h6Xhdn.webp             817.43 kB
+dist/assets/journal-mobile-DxHRQl2_.png             879.17 kB
+dist/assets/mobile-BfEtR8MU.png                     932.18 kB
+dist/assets/mobile-w9ySFBI-.png                     966.60 kB
+dist/assets/mobile-DBbd1dzE.png                   1,030.93 kB
+dist/assets/services-desktop-CWKd4VSL.webp        1,048.61 kB
+dist/assets/contact-desktop-B0aGamlG.webp         1,057.82 kB
+dist/assets/before-hero-mobile-BRcGMWKQ.png       1,067.31 kB
+dist/assets/after-hero-mobile-BHXdYDHX.png        1,067.75 kB
+dist/assets/desktop-Bbf3ZSPg.png                  1,207.09 kB
+dist/assets/home-mobile-D_gmlPE9.png              1,232.92 kB
+dist/assets/journal-desktop-CZDMbPPE.png          1,256.31 kB
+dist/assets/desktop-Bzag5yud.png                  1,352.71 kB
+dist/assets/desktop-CieokJ3V.png                  1,592.41 kB
+dist/assets/journal-desktop-D-2HfFrr.png          1,594.56 kB
+dist/assets/mobile-aEjo3Y2j.png                   1,604.72 kB
+dist/assets/mobile-DBTAMP4q.png                   1,612.42 kB
+dist/assets/mobile-DP_vRZZ3.png                   1,643.26 kB
+dist/assets/after-mural-desktop-BeLpTOAh.png      1,878.04 kB
+dist/assets/desktop-BW6RdWgJ.png                  1,921.99 kB
+dist/assets/before-mural-desktop-BVWmwef2.png     2,132.68 kB
+dist/assets/before-hero-desktop-Bommh71p.png      3,709.65 kB
+dist/assets/gallery-mobile-DnsJ7Uzu.png           3,714.12 kB
+dist/assets/home-desktop-B_enEsHd.png             3,759.00 kB
+dist/assets/desktop-DZYJBaum.png                  3,933.18 kB
+dist/assets/desktop-C6xevnB_.png                  3,945.59 kB
+dist/assets/desktop-DFV5HK8e.png                  3,949.69 kB
+dist/assets/desktop-CPiuHQJl.png                  3,955.67 kB
+dist/assets/desktop-I9-1xJyK.png                  4,043.51 kB
+dist/assets/after-hero-desktop-DSmquQ8V.png       4,107.64 kB
+dist/assets/gallery-desktop-BjbLR0qZ.png          6,004.18 kB
+dist/assets/index-BMxMEkrQ.css                       14.91 kB │ gzip:   3.49 kB
+dist/assets/index-B437Epyi.js                       813.74 kB │ gzip: 205.63 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 382ms
+[WebServer] $ vite preview --host 127.0.0.1 --port 4182 --strictPort
+[WebServer] (node:70995) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:71009) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/handoffs.spec.ts:5:1 › repository MDX handoffs open with tables, checklists and rendered C4 diagrams (981ms)
+  ✓  2 tests/e2e/handoffs.spec.ts:153:1 › unknown handoffs show a recovery link (227ms)
+  ✓  3 tests/e2e/handoffs.spec.ts:164:1 › the index searches, filters by update time and sorts (306ms)
+  ✓  4 tests/e2e/handoffs.spec.ts:213:1 › PlantUML diagrams fit the viewer and support zoom, pan and reset at desktop and phone widths (544ms)
+  ✓  5 tests/e2e/handoffs.spec.ts:279:1 › all migrated C4 diagrams load locally and fit inside their viewer (997ms)
+  ✓  6 tests/e2e/handoffs.spec.ts:311:1 › phone gestures pinch to zoom and drag to navigate the diagram (1.0s)
+  ✓  7 tests/e2e/handoffs.spec.ts:398:1 › change-focused handoffs show before/after details, tabular verification and annotated architecture (562ms)
+
+  7 passed (5.4s)
+▶ laura-faichney-web: test:e2e
+$ bun run build:e2e && playwright test
+$ bun --preload ./tests/fixtures/gallery-fetch.mjs scripts/generate-content.ts test && vite build
+Captured local Laura fixtures without live Sanity requests.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/inline-styles" without a file extension (vite.config.ts:4:30). Add the file extension
+  - import "./scripts/lauraSnapshot" without a file extension (vite.config.ts:5:35). Add the file extension
+  - import "./lauraSanitySource" without a file extension (scripts/lauraSnapshot.ts:3:59). Add the file extension
+  - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraSnapshot.ts:10:8). Add the file extension
+  - import "./lauraImageAssets" without a file extension (scripts/lauraSnapshot.ts:11:55). Add the file extension
+  - import "./lauraSnapshot" without a file extension (scripts/lauraImageAssets.ts:1:36). Add the file extension
+  - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraImageAssets.ts:2:31). Add the file extension
+  - import "../../../shared/lauraPricing" without a file extension (scripts/lauraSanitySource.ts:4:8). Add the file extension
+  - import "../src/features/site/heroImageSources" without a file extension (scripts/lauraImageAssets.ts:3:33). Add the file extension
+  - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraSanitySource.ts:23:8). Add the file extension
+  - import "./galleryImageSources" without a file extension (src/features/site/heroImageSources.ts:1:50). Add the file extension
+  - import "../../../../../shared/lauraPricing" without a file extension (src/features/site/lauraSanity.ts:1:36). Add the file extension
+  - import "../../app/siteMetadata" without a file extension (src/features/site/lauraSanity.ts:2:32). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/inline-styles" without a file extension (vite.config.ts:4:30). Add the file extension
+  - import "./scripts/lauraSnapshot" without a file extension (vite.config.ts:5:35). Add the file extension
+  - import "./lauraSanitySource" without a file extension (scripts/lauraSnapshot.ts:3:59). Add the file extension
+  - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraSnapshot.ts:10:8). Add the file extension
+  - import "./lauraImageAssets" without a file extension (scripts/lauraSnapshot.ts:11:55). Add the file extension
+  - import "./lauraSnapshot" without a file extension (scripts/lauraImageAssets.ts:1:36). Add the file extension
+  - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraImageAssets.ts:2:31). Add the file extension
+  - import "../../../shared/lauraPricing" without a file extension (scripts/lauraSanitySource.ts:4:8). Add the file extension
+  - import "../src/features/site/heroImageSources" without a file extension (scripts/lauraImageAssets.ts:3:33). Add the file extension
+  - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraSanitySource.ts:23:8). Add the file extension
+  - import "./galleryImageSources" without a file extension (src/features/site/heroImageSources.ts:1:50). Add the file extension
+  - import "../../../../../shared/lauraPricing" without a file extension (src/features/site/lauraSanity.ts:1:36). Add the file extension
+  - import "../../app/siteMetadata" without a file extension (src/features/site/lauraSanity.ts:2:32). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - import "./scripts/inline-styles" without a file extension (vite.config.ts:4:30). Add the file extension
+  - import "./scripts/lauraSnapshot" without a file extension (vite.config.ts:5:35). Add the file extension
+  - import "./lauraSanitySource" without a file extension (scripts/lauraSnapshot.ts:3:59). Add the file extension
+  - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraSnapshot.ts:10:8). Add the file extension
+  - import "./lauraImageAssets" without a file extension (scripts/lauraSnapshot.ts:11:55). Add the file extension
+  - import "./lauraSnapshot" without a file extension (scripts/lauraImageAssets.ts:1:36). Add the file extension
+  - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraImageAssets.ts:2:31). Add the file extension
+  - import "../../../shared/lauraPricing" without a file extension (scripts/lauraSanitySource.ts:4:8). Add the file extension
+  - import "../src/features/site/heroImageSources" without a file extension (scripts/lauraImageAssets.ts:3:33). Add the file extension
+  - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraSanitySource.ts:23:8). Add the file extension
+  - import "./galleryImageSources" without a file extension (src/features/site/heroImageSources.ts:1:50). Add the file extension
+  - import "../../../../../shared/lauraPricing" without a file extension (src/features/site/lauraSanity.ts:1:36). Add the file extension
+  - import "../../app/siteMetadata" without a file extension (src/features/site/lauraSanity.ts:2:32). Add the file extension
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 2118 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/assets/dm-sans-latin-400-700-rPtHtqvl.woff2                  23.20 kB
+dist/client/assets/cormorant-garamond-latin-wght-normal-CUoBjw-S.woff2   37.64 kB
+dist/client/assets/services-e80olPrD.js                                   0.21 kB │ gzip:   0.18 kB
+dist/client/assets/about-DgYMiphx.js                                      0.22 kB │ gzip:   0.18 kB
+dist/client/assets/gallery-Bvl8AW7M.js                                    0.22 kB │ gzip:   0.18 kB
+dist/client/assets/routes-C8VegtWu.js                                     0.22 kB │ gzip:   0.18 kB
+dist/client/assets/contact-BGwY5Kqx.js                                    0.30 kB │ gzip:   0.22 kB
+dist/client/assets/gallery_._collectionSlug-BGI1iA7a.js                   0.50 kB │ gzip:   0.31 kB
+dist/client/assets/GalleryImage-CO4ZcKIp.js                               0.63 kB │ gzip:   0.36 kB
+dist/client/assets/jsx-runtime-BkSabwWG.js                                0.96 kB │ gzip:   0.55 kB
+dist/client/assets/ServiceImage-WIp_V39u.js                               1.11 kB │ gzip:   0.60 kB
+dist/client/assets/GoldStroke-tA9GA6rR.js                                 1.17 kB │ gzip:   0.65 kB
+dist/client/assets/prices-BFv6HXA5.js                                     5.72 kB │ gzip:   1.98 kB
+dist/client/assets/gallery_._collectionSlug-1AyyvhaW.js                  26.89 kB │ gzip:  10.33 kB
+dist/client/assets/_virtual_laura-content-3Pf8biOl.js                    29.01 kB │ gzip:   6.24 kB
+dist/client/assets/preload-helper-BoM0CtYA.js                            30.06 kB │ gzip:  11.70 kB
+dist/client/assets/SitePages-doLG5H1-.js                                 31.04 kB │ gzip:   9.07 kB
+dist/client/assets/index-DIYdEEsO.js                                    324.89 kB │ gzip: 103.54 kB
+
+✓ built in 331ms
+vite v8.3.0 building ssr environment for production...
+transforming...
+✓ 185 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/server/assets/start-OFr5rOIP.js                         0.21 kB │ gzip:  0.17 kB
+dist/server/assets/empty-plugin-adapters-5A0tqjBE.js         0.28 kB │ gzip:  0.18 kB
+dist/server/assets/routes-Czpo78hN.js                        0.35 kB │ gzip:  0.25 kB
+dist/server/assets/about-gPvnBcEb.js                         0.36 kB │ gzip:  0.25 kB
+dist/server/assets/gallery-CNk9fy-9.js                       0.37 kB │ gzip:  0.25 kB
+dist/server/assets/services-9mzE8tpK.js                      0.37 kB │ gzip:  0.25 kB
+dist/server/assets/contact-DMYh7wpg.js                       0.47 kB │ gzip:  0.29 kB
+dist/server/assets/gallery_._collectionSlug-bewBakB0.js      0.89 kB │ gzip:  0.42 kB
+dist/server/assets/GalleryImage-B-QH_yNk.js                  0.95 kB │ gzip:  0.46 kB
+dist/server/assets/ServiceImage-DFfJwxxv.js                  0.96 kB │ gzip:  0.50 kB
+dist/server/assets/GoldStroke-Bhc7a3zH.js                    1.97 kB │ gzip:  0.88 kB
+dist/server/assets/_tanstack-start-manifest_v-Bc4F0ePz.js    2.54 kB │ gzip:  0.66 kB
+dist/server/assets/lauraSanity-Dik_nzMO.js                   3.72 kB │ gzip:  1.33 kB
+dist/server/assets/prices-ZgtQl7uR.js                        7.30 kB │ gzip:  1.97 kB
+dist/server/assets/gallery_._collectionSlug-BxT9y05Z.js     13.26 kB │ gzip:  3.67 kB
+dist/server/assets/_virtual_laura-content-cMNAziLX.js       35.18 kB │ gzip:  6.62 kB
+dist/server/assets/SitePages-BOPAFupi.js                    42.88 kB │ gzip:  9.52 kB
+dist/server/assets/router-DKgcuVeF.js                       72.29 kB │ gzip: 15.88 kB
+dist/server/server.js                                      239.51 kB │ gzip: 55.50 kB
+
+✓ built in 136ms
+[WebServer] $ vite preview --host "127.0.0.1" --port "4176"
+[WebServer] (node:71099) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+[WebServer]   - import "./scripts/inline-styles" without a file extension (vite.config.ts:4:30). Add the file extension
+[WebServer]   - import "./scripts/lauraSnapshot" without a file extension (vite.config.ts:5:35). Add the file extension
+[WebServer]   - import "./lauraSanitySource" without a file extension (scripts/lauraSnapshot.ts:3:59). Add the file extension
+[WebServer]   - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraSnapshot.ts:10:8). Add the file extension
+[WebServer]   - import "./lauraImageAssets" without a file extension (scripts/lauraSnapshot.ts:11:55). Add the file extension
+[WebServer]   - import "./lauraSnapshot" without a file extension (scripts/lauraImageAssets.ts:1:36). Add the file extension
+[WebServer]   - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraImageAssets.ts:2:31). Add the file extension
+[WebServer]   - import "../../../shared/lauraPricing" without a file extension (scripts/lauraSanitySource.ts:4:8). Add the file extension
+[WebServer]   - import "../src/features/site/heroImageSources" without a file extension (scripts/lauraImageAssets.ts:3:33). Add the file extension
+[WebServer]   - import "../src/features/site/lauraSanity" without a file extension (scripts/lauraSanitySource.ts:23:8). Add the file extension
+[WebServer]   - import "./galleryImageSources" without a file extension (src/features/site/heroImageSources.ts:1:50). Add the file extension
+[WebServer]   - import "../../../../../shared/lauraPricing" without a file extension (src/features/site/lauraSanity.ts:1:36). Add the file extension
+[WebServer]   - import "../../app/siteMetadata" without a file extension (src/features/site/lauraSanity.ts:2:32). Add the file extension
+[WebServer] Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+Running 164 tests using 6 workers
+
+(node:71103) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71102) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71105) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71101) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓    4 tests/e2e/contact-design.spec.ts:32:1 › required fields and email validation prevent incomplete enquiries (499ms)
+  ✓    6 tests/e2e/contact-design.spec.ts:3:1 › contact page follows the reference journey and exposes working contact links (477ms)
+  ✓    2 tests/e2e/bandwidth.spec.ts:30:1 › distant carousel pictures download when selected while neighbours remain ready (519ms)
+  ✓    7 tests/e2e/contact-design.spec.ts:143:1 › unknown service links leave the visitor free to choose (186ms)
+  ✓    5 tests/e2e/contact-design.spec.ts:110:1 › network failures preserve the enquiry and allow a retry on the same page (899ms)
+  ✓    8 tests/e2e/contact-design.spec.ts:152:1 › whitespace cannot submit an enquiry and the visitor can correct it (719ms)
+  ✓    9 tests/e2e/contact-design.spec.ts:180:3 › contact content fits and controls remain usable at 320px (718ms)
+  ✓   10 tests/e2e/contact-design.spec.ts:180:3 › contact content fits and controls remain usable at 390px (683ms)
+  ✓    1 tests/e2e/bandwidth.spec.ts:3:1 › non-gallery artwork uses local responsive images on phones (1.6s)
+  ✓    3 tests/e2e/contact-design.spec.ts:47:1 › submits the enquiry inline without provider copy, navigation or new tabs (1.7s)
+  ✓   11 tests/e2e/contact-design.spec.ts:180:3 › contact content fits and controls remain usable at 640px (817ms)
+  ✓   15 tests/e2e/desktop-page-margins.spec.ts:4:3 › services and contact align with About at 1024px (357ms)
+  ✓   13 tests/e2e/contact-design.spec.ts:180:3 › contact content fits and controls remain usable at 935px (824ms)
+  ✓   16 tests/e2e/desktop-page-margins.spec.ts:4:3 › services and contact align with About at 1440px (403ms)
+  ✓   17 tests/e2e/desktop-page-margins.spec.ts:4:3 › services and contact align with About at 2048px (409ms)
+  ✓   12 tests/e2e/contact-design.spec.ts:180:3 › contact content fits and controls remain usable at 768px (983ms)
+  ✓   14 tests/e2e/contact-design.spec.ts:180:3 › contact content fits and controls remain usable at 1440px (912ms)
+  ✓   18 tests/e2e/gallery-availability.spec.ts:4:3 › picture availability follows thumbnail and keyboard selection at 320px (352ms)
+  ✓   19 tests/e2e/gallery-availability.spec.ts:4:3 › picture availability follows thumbnail and keyboard selection at 390px (323ms)
+  ✓   20 tests/e2e/gallery-availability.spec.ts:4:3 › picture availability follows thumbnail and keyboard selection at 1440px (441ms)
+  ✓   22 tests/e2e/gallery-collections.spec.ts:69:1 › home previews and direct links open collections with their own description (338ms)
+  ✓   26 tests/e2e/gallery-layout.spec.ts:79:1 › mobile artwork position does not depend on collection description length (174ms)
+  ✓   24 tests/e2e/gallery-collections.spec.ts:110:1 › unknown collections and retired picture URLs show a helpful not-found page (459ms)
+  ✓   28 tests/e2e/gallery-layout.spec.ts:102:1 › a single-picture collection shows its picture without a duplicate chooser (166ms)
+  ✓   29 tests/e2e/gallery-mobile.spec.ts:4:1 › the mobile picture viewer stays stable when browsing portrait and landscape uploads (393ms)
+  ✓   31 tests/e2e/gallery-mobile.spec.ts:77:1 › phones download smaller transparent hero assets and appropriately sized thumbnails (664ms)
+  ✓   21 tests/e2e/gallery-collections.spec.ts:8:1 › visitors open a collection and browse pictures without leaving its page (2.5s)
+  ✓   30 tests/e2e/gallery-mobile.spec.ts:44:1 › gallery pictures stay prominent on phones and collection covers fill tablet rows (2.2s)
+  ✓   32 tests/e2e/gallery-mobile.spec.ts:134:1 › mobile visitors can navigate, select pictures and use the keyboard without layout jumps (1.3s)
+  ✓   23 tests/e2e/gallery-grid.spec.ts:3:1 › collection cards adapt to the available width on the home page and gallery (3.1s)
+  ✓   33 tests/e2e/gallery-motion.spec.ts:15:1 › a live reduced-motion change stops shared-image travel immediately (863ms)
+  ✓   25 tests/e2e/gallery-collections.spec.ts:125:1 › collection cards and picture controls remain readable and uncropped at phone and desktop widths (3.3s)
+  ✓   38 tests/e2e/gallery-motion.spec.ts:252:1 › without JavaScript, services, artwork and collection links remain readable (182ms)
+  ✓   39 tests/e2e/gallery-swipe.spec.ts:12:3 › the picture follows an angled finger drag before release at 320px (489ms)
+  ✓   35 tests/e2e/gallery-motion.spec.ts:160:3 › collection links and picture selection work with unsupported transitions (1.3s)
+  ✓   40 tests/e2e/gallery-swipe.spec.ts:12:3 › the picture follows an angled finger drag before release at 390px (488ms)
+  ✓   37 tests/e2e/gallery-motion.spec.ts:160:3 › collection links and picture selection work with reduced transitions (1.3s)
+  ✓   36 tests/e2e/gallery-motion.spec.ts:212:1 › touch selects collections and pictures while the mobile nav indicator stays still (1.3s)
+  ✓   34 tests/e2e/gallery-motion.spec.ts:59:1 › collection and picture selections carry exactly one image into its larger view (1.8s)
+  ✓   41 tests/e2e/gallery-swipe.spec.ts:12:3 › the picture follows an angled finger drag before release at 430px (498ms)
+  ✓   27 tests/e2e/gallery-layout.spec.ts:4:1 › collection introduction sits beside the picture on wide screens and below it on narrower screens (4.9s)
+  ✓   42 tests/e2e/gallery-swipe.spec.ts:136:3 › phone swipes browse pictures and cross collection boundaries with reduce motion (2.1s)
+  ✓   46 tests/e2e/gallery-swipe.spec.ts:274:1 › single-picture collections swipe to adjacent collections and the gallery wraps at both ends (2.1s)
+  ✓   47 tests/e2e/gallery-swipe.spec.ts:313:3 › mobile WebKit synthetic touch events drag pictures and enter adjacent collections with reduce motion (1.7s)
+  ✓   45 tests/e2e/gallery-swipe.spec.ts:225:1 › taps, short drags, vertical scrolling and two-finger gestures keep the selected picture (2.7s)
+  ✓   44 tests/e2e/gallery-swipe.spec.ts:136:3 › phone swipes browse pictures and cross collection boundaries with unsupported motion (3.9s)
+  ✓   49 tests/e2e/gallery-swipe.spec.ts:397:1 › adjacent collections update within 400ms of release without waiting for a slow CMS request (2.2s)
+  ✓   53 tests/e2e/gallery-swipe.spec.ts:530:1 › the focused detail picture has no focus border while navigation controls keep theirs (139ms)
+  ✓   48 tests/e2e/gallery-swipe.spec.ts:313:3 › mobile WebKit synthetic touch events drag pictures and enter adjacent collections with no-preference motion (2.8s)
+  ✓   54 tests/e2e/home-announcement.spec.ts:4:3 › homepage announcement fits the artwork-led layout at 320px (223ms)
+  ✓   51 tests/e2e/gallery-swipe.spec.ts:461:3 › swiping pictures and adjacent collections preserves the text, scroll and focus with reduce motion (2.2s)
+  ✓   55 tests/e2e/home-announcement.spec.ts:4:3 › homepage announcement fits the artwork-led layout at 390px (229ms)
+  ✓   56 tests/e2e/home-announcement.spec.ts:4:3 › homepage announcement fits the artwork-led layout at 640px (240ms)
+  ✓   43 tests/e2e/gallery-swipe.spec.ts:136:3 › phone swipes browse pictures and cross collection boundaries with no-preference motion (5.2s)
+  ✓   57 tests/e2e/home-announcement.spec.ts:4:3 › homepage announcement fits the artwork-led layout at 700px (248ms)
+  ✓   58 tests/e2e/home-announcement.spec.ts:4:3 › homepage announcement fits the artwork-led layout at 900px (326ms)
+  ✓   59 tests/e2e/home-announcement.spec.ts:4:3 › homepage announcement fits the artwork-led layout at 1440px (301ms)
+  ✓   61 tests/e2e/home-announcement.spec.ts:102:1 › announcement eyebrow has readable contrast against the cream band (192ms)
+  ✓   60 tests/e2e/home-announcement.spec.ts:79:1 › announcement copy and action are available without JavaScript (320ms)
+  ✓   62 tests/e2e/home-announcement.spec.ts:132:1 › announcement uses the homepage cream section style without an accent border (191ms)
+  ✓   63 tests/e2e/home-artwork-spacing.spec.ts:6:3 › home text stays separate from rectangular artwork at 390px (197ms)
+  ✓   64 tests/e2e/home-artwork-spacing.spec.ts:6:3 › home text stays separate from rectangular artwork at 640px (228ms)
+  ✓   65 tests/e2e/home-artwork-spacing.spec.ts:6:3 › home text stays separate from rectangular artwork at 641px (197ms)
+  ✓   66 tests/e2e/home-artwork-spacing.spec.ts:6:3 › home text stays separate from rectangular artwork at 768px (245ms)
+  ✓   67 tests/e2e/home-artwork-spacing.spec.ts:6:3 › home text stays separate from rectangular artwork at 900px (265ms)
+  ✓   68 tests/e2e/home-artwork-spacing.spec.ts:6:3 › home text stays separate from rectangular artwork at 901px (226ms)
+  ✓   69 tests/e2e/home-artwork-spacing.spec.ts:6:3 › home text stays separate from rectangular artwork at 1024px (234ms)
+  ✓   70 tests/e2e/home-artwork-spacing.spec.ts:6:3 › home text stays separate from rectangular artwork at 1280px (282ms)
+  ✓   72 tests/e2e/home-artwork-spacing.spec.ts:6:3 › home text stays separate from rectangular artwork at 1920px (256ms)
+  ✓   71 tests/e2e/home-artwork-spacing.spec.ts:6:3 › home text stays separate from rectangular artwork at 1440px (293ms)
+  ✓   73 tests/e2e/home-artwork-spacing.spec.ts:6:3 › home text stays separate from rectangular artwork at 2048px (282ms)
+  ✓   76 tests/e2e/lighthouse-regressions.spec.ts:5:3 › /about loads its hero and favicon without browser errors (178ms)
+  ✓   75 tests/e2e/lighthouse-regressions.spec.ts:5:3 › / loads its hero and favicon without browser errors (196ms)
+  ✓   74 tests/e2e/home-artwork-spacing.spec.ts:6:3 › home text stays separate from rectangular artwork at 2560px (261ms)
+  ✓   77 tests/e2e/lighthouse-regressions.spec.ts:5:3 › /services loads its hero and favicon without browser errors (192ms)
+  ✓   78 tests/e2e/lighthouse-regressions.spec.ts:5:3 › /gallery loads its hero and favicon without browser errors (176ms)
+  ✓   80 tests/e2e/lighthouse-regressions.spec.ts:29:3 › / keeps hero artwork visible from its first animation frame (155ms)
+  ✓   79 tests/e2e/lighthouse-regressions.spec.ts:5:3 › /contact loads its hero and favicon without browser errors (184ms)
+  ✓   81 tests/e2e/lighthouse-regressions.spec.ts:29:3 › /about keeps hero artwork visible from its first animation frame (162ms)
+  ✓   82 tests/e2e/lighthouse-regressions.spec.ts:29:3 › /services keeps hero artwork visible from its first animation frame (144ms)
+  ✓   84 tests/e2e/lighthouse-regressions.spec.ts:29:3 › /contact keeps hero artwork visible from its first animation frame (144ms)
+  ✓   83 tests/e2e/lighthouse-regressions.spec.ts:29:3 › /gallery keeps hero artwork visible from its first animation frame (152ms)
+  ✓   85 tests/e2e/lighthouse-regressions.spec.ts:50:1 › testimonial small text meets AA contrast (201ms)
+  ✓   86 tests/e2e/lighthouse-regressions.spec.ts:84:1 › initial page styling is available without a separate stylesheet request (159ms)
+  ✓   87 tests/e2e/lighthouse-regressions.spec.ts:105:1 › inline stylesheet is not downloaded again inside client JavaScript (340ms)
+  ✓   90 tests/e2e/motion.spec.ts:59:1 › desktop nav draws an underline without moving the label (536ms)
+  ✓   50 tests/e2e/gallery-swipe.spec.ts:461:3 › swiping pictures and adjacent collections preserves the text, scroll and focus with no-preference motion (5.1s)
+  ✓   88 tests/e2e/lighthouse-regressions.spec.ts:125:1 › initial navigation reuses rendered content and loads other page data on demand (812ms)
+  ✓   52 tests/e2e/gallery-swipe.spec.ts:461:3 › swiping pictures and adjacent collections preserves the text, scroll and focus with unsupported motion (4.2s)
+  ✓   94 tests/e2e/motion.spec.ts:199:1 › without IntersectionObserver, the page never hides content (654ms)
+  ✓   93 tests/e2e/motion.spec.ts:159:1 › reduced motion removes travel and reveals all content, including after a live change (792ms)
+  ✓   89 tests/e2e/motion.spec.ts:22:1 › service and CTA feedback moves only images and directional arrows (1.5s)
+  ✓   95 tests/e2e/motion.spec.ts:215:1 › keyboard focus exposes a pending service immediately (610ms)
+  ✓   91 tests/e2e/motion.spec.ts:81:1 › gallery controls give feedback in their navigation direction (1.8s)
+  ✓   97 tests/e2e/motion.spec.ts:283:1 › home observes three compositions and reveals the service group together (722ms)
+  ✓   92 tests/e2e/motion.spec.ts:131:1 › editorial reveals play once and the mural stays uncovered on return (1.6s)
+  ✓   99 tests/e2e/motion.spec.ts:336:1 › services page links have subtle image and arrow feedback without moving the card (535ms)
+  ✓  102 tests/e2e/motion.spec.ts:458:1 › about copy and story stay static while its hero artwork enters as one composition (153ms)
+  ✓   96 tests/e2e/motion.spec.ts:236:1 › hero has one brisk headline entrance and a signature brush draw, then stays still (1.1s)
+  ✓  103 tests/e2e/page-motion.spec.ts:4:3 › primary navigation remains ordinary with unsupported motion (201ms)
+  ✓  104 tests/e2e/page-motion.spec.ts:4:3 › primary navigation remains ordinary with reduced motion (212ms)
+  ✓  100 tests/e2e/motion.spec.ts:366:1 › gallery covers zoom gently and their caption arrows respond to keyboard focus (560ms)
+  ✓  108 tests/e2e/prices.spec.ts:5:3 › prices reflow with visible price guidance at 320px (152ms)
+  ✓  101 tests/e2e/motion.spec.ts:407:1 › mobile uses shorter composition motion and a simple mural fade without sticky hover (724ms)
+  ✓  109 tests/e2e/prices.spec.ts:5:3 › prices reflow with visible price guidance at 390px (163ms)
+  ✓  110 tests/e2e/prices.spec.ts:5:3 › prices reflow with visible price guidance at 640px (182ms)
+  ✓   98 tests/e2e/motion.spec.ts:307:1 › mural paint mask has an irregular SVG edge and copy remains immediately readable (1.6s)
+  ✓  111 tests/e2e/prices.spec.ts:5:3 › prices reflow with visible price guidance at 900px (206ms)
+  ✓  105 tests/e2e/page-motion.spec.ts:32:1 › primary navigation crossfades page content and gives keyboard focus to the destination (743ms)
+  ✓  112 tests/e2e/prices.spec.ts:5:3 › prices reflow with visible price guidance at 1440px (281ms)
+  ✓  115 tests/e2e/prices.spec.ts:102:1 › Prices and enquiry URLs render with JavaScript disabled (144ms)
+  ✓  107 tests/e2e/page-motion.spec.ts:102:1 › skip links and modified clicks keep their native behavior (776ms)
+  ✓  117 tests/e2e/prices.spec.ts:156:1 › small gold pricing text has readable contrast (174ms)
+  ✓  116 tests/e2e/prices.spec.ts:117:1 › long category copy and 200 percent enlarged pricing text remain readable (208ms)
+  ✓  106 tests/e2e/page-motion.spec.ts:82:1 › page transitions retain service enquiry parameters and close the phone menu (1.1s)
+  ✓  120 tests/e2e/responsive.spec.ts:51:1 › right contact brush retains every painted edge without a mask (182ms)
+  ✓  114 tests/e2e/prices.spec.ts:66:1 › Prices is discoverable in Services, footer and the keyboard-dismissable phone menu (693ms)
+  ✓  119 tests/e2e/responsive.spec.ts:27:1 › services show the full published descriptions at phone sizes (397ms)
+  ✓  113 tests/e2e/prices.spec.ts:39:1 › every linked pricing category selects its published service after hydration (987ms)
+  ✓  123 tests/e2e/responsive.spec.ts:145:1 › client quote reads as a separate section from the biography (189ms)
+  ✓  122 tests/e2e/responsive.spec.ts:118:1 › mobile right contact brush flows below the action into the footer (306ms)
+  ✓  118 tests/e2e/prices.spec.ts:185:1 › Prices navigation reuses the shared transition and focuses the destination (813ms)
+  ✓  121 tests/e2e/responsive.spec.ts:88:1 › mobile services leave room around artwork and between offerings (550ms)
+  ✓  124 tests/e2e/responsive.spec.ts:168:1 › contact brush is vivid and stays below the contact details on phones (420ms)
+  ✓  127 tests/e2e/responsive.spec.ts:261:1 › decorative brush strokes read clearly across the home page (399ms)
+  ✓  126 tests/e2e/responsive.spec.ts:228:1 › footer paints over page-bottom overscroll so no pale strip shows (433ms)
+  ✓  128 tests/e2e/responsive.spec.ts:288:1 › phone mural artwork follows the copy without clipping or a ghost duplicate (503ms)
+  ✓  129 tests/e2e/responsive.spec.ts:335:1 › hero underline covers Brighter at rest at desktop and phone sizes (494ms)
+  ✓  125 tests/e2e/responsive.spec.ts:196:1 › contact brush continues into the footer at every layout width (662ms)
+  ✓  131 tests/e2e/responsive.spec.ts:385:1 › visible phone links and buttons have 44px tap areas (426ms)
+  ✓  130 tests/e2e/responsive.spec.ts:363:1 › phone body copy remains at least 16px (809ms)
+  ✓  134 tests/e2e/responsive.spec.ts:492:1 › header branding and hero copy share the same left alignment (513ms)
+  ✓  135 tests/e2e/responsive.spec.ts:510:3 › pages remain readable and within the viewport at 320px (585ms)
+  ✓  136 tests/e2e/responsive.spec.ts:510:3 › pages remain readable and within the viewport at 390px (594ms)
+  ✓  137 tests/e2e/responsive.spec.ts:510:3 › pages remain readable and within the viewport at 640px (652ms)
+  ✓  132 tests/e2e/responsive.spec.ts:406:1 › phone subpage artwork introduces the copy and contact action (1.3s)
+  ✓  138 tests/e2e/responsive.spec.ts:510:3 › pages remain readable and within the viewport at 700px (608ms)
+  ✓  133 tests/e2e/responsive.spec.ts:443:1 › every subpage hero uses its own cutout without viewport overflow (1.2s)
+  ✓  139 tests/e2e/responsive.spec.ts:510:3 › pages remain readable and within the viewport at 900px (619ms)
+  ✓  142 tests/e2e/responsive.spec.ts:562:1 › phone service thumbnails and titles share a row and gallery cards stack (217ms)
+  ✓  140 tests/e2e/responsive.spec.ts:510:3 › pages remain readable and within the viewport at 1440px (622ms)
+  ✓  143 tests/e2e/services-design.spec.ts:4:3 › services follow the reference hierarchy and alternate artwork at 935px (291ms)
+  ✓  145 tests/e2e/services-design.spec.ts:40:1 › services retain the compact proportions of the supplied reference (223ms)
+  ✓  144 tests/e2e/services-design.spec.ts:4:3 › services follow the reference hierarchy and alternate artwork at 1440px (293ms)
+  ✓  146 tests/e2e/services-design.spec.ts:69:3 › process steps align below the heading at 700px (230ms)
+  ✓  147 tests/e2e/services-design.spec.ts:69:3 › process steps align below the heading at 935px (250ms)
+  ✓  148 tests/e2e/services-design.spec.ts:69:3 › process steps align below the heading at 1440px (252ms)
+  ✓  141 tests/e2e/responsive.spec.ts:540:1 › phone navigation opens and closes from the keyboard (716ms)
+  ✓  151 tests/e2e/services-design.spec.ts:175:1 › the handwritten motto is a loaded transparent image on desktop and phones (455ms)
+  ✓  152 tests/e2e/shared-header.spec.ts:4:3 › all pages share header geometry at 320px (648ms)
+  ✓  153 tests/e2e/shared-header.spec.ts:4:3 › all pages share header geometry at 390px (666ms)
+  ✓  150 tests/e2e/services-design.spec.ts:146:1 › service options wrap and enquiry links remain keyboard accessible on phones (914ms)
+  ✓  154 tests/e2e/shared-header.spec.ts:4:3 › all pages share header geometry at 640px (665ms)
+  ✓  149 tests/e2e/services-design.spec.ts:114:1 › phone service details use separate rows without dangling separators (1.1s)
+  ✓  155 tests/e2e/shared-header.spec.ts:4:3 › all pages share header geometry at 641px (739ms)
+  ✓  156 tests/e2e/shared-header.spec.ts:4:3 › all pages share header geometry at 768px (787ms)
+  ✓  157 tests/e2e/shared-header.spec.ts:4:3 › all pages share header geometry at 900px (825ms)
+  ✓  158 tests/e2e/shared-header.spec.ts:4:3 › all pages share header geometry at 1024px (803ms)
+  ✓  159 tests/e2e/shared-header.spec.ts:4:3 › all pages share header geometry at 1440px (789ms)
+  ✓  160 tests/e2e/shared-header.spec.ts:4:3 › all pages share header geometry at 2048px (800ms)
+  ✓  161 tests/e2e/shared-header.spec.ts:44:1 › shared phone menu closes with Escape and follows the selected page (722ms)
+(node:71478) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  162 tests/e2e/social-sharing.spec.ts:7:1 › link crawlers receive a branded image on every public page without JavaScript (510ms)
+  ✓  164 tests/e2e/contact-mobile.spec.ts:11:1 › touch navigation, service selection and enquiry submission work on mobile Safari (650ms)
+  ✓  163 tests/e2e/static-content.spec.ts:4:1 › direct visits and client navigation use built content without Sanity API requests (3.6s)
+
+  164 passed (26.6s)
+▶ mobile: test:e2e
+$ bun run test:web
+$ WOODBROOK_API_URL=http://127.0.0.1:4317 bun run build:all && playwright test --config playwright.web.config.ts
+$ bun run build:ios && bun run build:web
+$ rspeedy build --environment lynx
+  Rspeedy v0.17.2 (Rsbuild v2.2.4, Rspack v2.2.6)
+
+info    Type checker is enabled.
+info    build started...
+warn    Build warnings: 
+⚠ Unsupported property "outline-offset" was removed during template encode.
+
+⚠ Unsupported property "text-transform" was removed during template encode.
+
+ready   built in 1.45s
+
+File (lynx)                                                       Size       
+dist/ios/static/image/woodbrook-coast-aerial-768.e79cb98697.jpg   98.7 kB 
+dist/ios/woodbrook.lynx.bundle                                    190.5 kB
+
+                                                         Total:   289.3 kB   289.3 kB
+
+$ bun run build:web:bundle && bun run build:web:host
+$ rspeedy build --environment web
+  Rspeedy v0.17.2 (Rsbuild v2.2.4, Rspack v2.2.6)
+
+info    Type checker is enabled.
+info    build started...
+ready   built in 1.25s
+
+File (web)                                                             Size       
+dist/web-lynx/static/image/woodbrook-coast-aerial-768.e79cb98697.jpg   98.7 kB 
+dist/web-lynx/woodbrook.web.bundle                                     217.7 kB
+
+                                                              Total:   316.4 kB   316.4 kB
+
+$ MOBILE_WEB_COPY_BUNDLE=true rsbuild build --config rsbuild.web.config.ts
+Rsbuild v2.2.4
+
+info    Type checker is enabled.
+info    build started...
+ready   built in 1.22s
+
+File (web)                                                               Size        Gzip   
+dist/web/index.html                                                      0.69 kB     0.37 kB
+dist/web/static/css/index.0032b0563d.css                                 2.8 kB      0.71 kB
+dist/web/static/js/index.e62a47beb5.js                                   4.9 kB      2.4 kB
+dist/web/static/js/async/web-core-template-loader-thread.37700fc7a7.js   15.9 kB     6.0 kB
+dist/web/static/js/async/web-core-worker-chunk.58373ac4d1.js             16.3 kB     6.3 kB
+dist/web/static/js/168.fa4292abfe.js                                     20.5 kB     5.5 kB
+dist/web/static/js/180.b4e57da5a1.js                                     20.8 kB     7.3 kB
+dist/web/static/js/async/legacy-wasm-js.b3648f078c.js                    23.9 kB     5.7 kB
+dist/web/static/js/async/lynx-core-chunk.ec855fdbbb.js                   48.4 kB     13.3 kB
+dist/web/static/js/async/web-core-main-chunk.59adfb7db4.js               89.5 kB     22.2 kB
+dist/web/lynx/static/image/woodbrook-coast-aerial-768.e79cb98697.jpg     98.7 kB  
+dist/web/static/image/woodbrook-coast-aerial-768.e79cb98697.jpg          98.7 kB  
+dist/web/static/js/async/xmarkdown-deps.9f74f64dbe.js                    124.9 kB    49.6 kB
+dist/web/static/js/async/web-elements.b84c558341.js                      150.9 kB    35.5 kB
+dist/web/static/wasm/77fb77f77f.module.wasm                              168.6 kB    56.3 kB
+dist/web/static/wasm/72aaf7d0aa.module.wasm                              184.4 kB    75.6 kB
+dist/web/lynx/woodbrook.web.bundle                                       217.7 kB 
+dist/web/static/js/async/web-core-markup-encoder.e0ee9c0629.js           227.1 kB    64.9 kB
+dist/web/static/wasm/4c402c7981.module.wasm                              228.3 kB    83.4 kB
+
+                                                                Total:   1742.8 kB   850.3 kB
+
+
+Running 10 tests using 6 workers
+
+(node:71548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71549) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71547) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71550) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71551) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chrome] › tests/browser/mobile-web.spec.ts:27:1 › production host serves the Lynx bundle from the same origin (17ms)
+(node:71563) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 [chrome] › tests/browser/mobile-web.spec.ts:59:1 › filter chips share a compact uniform height (255ms)
+  ✓   5 [chrome] › tests/browser/detail-scroll.spec.ts:3:1 › long local information detail can be scrolled to the source note (317ms)
+  ✓   3 [chrome] › tests/browser/mobile-web.spec.ts:3:1 › browser renderer loads shared runtime content and navigates (383ms)
+(node:71585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [safari] › tests/browser/mobile-web.spec.ts:27:1 › production host serves the Lynx bundle from the same origin (22ms)
+(node:71589) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71595) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [safari] › tests/browser/detail-scroll.spec.ts:3:1 › long local information detail can be scrolled to the source note (566ms)
+  ✓   7 [safari] › tests/browser/mobile-web.spec.ts:3:1 › browser renderer loads shared runtime content and navigates (538ms)
+  ✓  10 [safari] › tests/browser/mobile-web.spec.ts:59:1 › filter chips share a compact uniform height (378ms)
+  ✓   2 [chrome] › tests/browser/mobile-web.spec.ts:37:1 › home screen image assets load without failed requests (2.2s)
+  ✓   9 [safari] › tests/browser/mobile-web.spec.ts:37:1 › home screen image assets load without failed requests (2.4s)
+
+  10 passed (3.6s)
+▶ sanity-studio: test:e2e
+$ bun run build && playwright test
+$ sanity build
+ℹ Building with auto-updates enabled
+ ›   Warning: The following local package versions are different from the 
+ ›   versions currently served at runtime.
+ ›   When using auto updates, we recommend that you test locally with the same 
+ ›   versions before deploying. 
+ ›
+ ›    - sanity (local version: 6.16.0, runtime version: 6.28.2)
+ ›    - @sanity/vision (local version: 6.16.0, runtime version: 6.28.2)
+- Clean output folder
+✔ Clean output folder (5ms)
+- Build Sanity Studio
+✔ Build Sanity Studio (288ms)
+[WebServer] (node:71648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 3 workers
+
+(node:71690) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71691) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [desktop-chromium] › tests/e2e/studio.spec.ts:14:1 › studio static assets are served with the build (89ms)
+  ✓  1 [mobile-chromium] › tests/e2e/studio.mobile.spec.ts:3:1 › studio shell loads on a mobile viewport (561ms)
+  ✓  3 [desktop-chromium] › tests/e2e/studio.spec.ts:3:1 › studio shell serves the production build (587ms)
+
+  3 passed (1.8s)
+▶ web: test:e2e
+$ VITE_FIREBASE_API_KEY= VITE_FIREBASE_AUTH_ENABLED=false VITE_PUBLIC_SITE_URL=https://woodbrook.shankill.workers.dev bun run build && playwright test && bun run test:auth
+$ bun run build:content-editor && vite build
+$ bun scripts/build-content-editor.ts
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 2097 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2        10.25 kB
+dist/client/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2         11.23 kB
+dist/client/assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2   11.93 kB
+dist/client/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2          18.74 kB
+dist/client/assets/inter-greek-wght-normal-CkhJZR-_.woff2             18.99 kB
+dist/client/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2      25.96 kB
+dist/client/assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2    36.24 kB
+dist/client/assets/inter-latin-wght-normal-Dx4kXJAl.woff2             48.25 kB
+dist/client/assets/newsreader-latin-wght-normal-CCVVNp6i.woff2        58.08 kB
+dist/client/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2         85.06 kB
+dist/client/assets/_slug-DG5X3Z-s.css                                  0.93 kB │ gzip:  0.43 kB
+dist/client/assets/updates-r4qTMmoV.css                                1.01 kB │ gzip:  0.45 kB
+dist/client/assets/FeaturedNewsCard-BtTWOeKf.css                       1.83 kB │ gzip:  0.69 kB
+dist/client/assets/site-C81wbjpc.css                                  76.87 kB │ gzip: 15.45 kB
+dist/client/assets/chevron-right-CW9j3dnt.js                           0.13 kB │ gzip:  0.14 kB
+dist/client/assets/login-m7fKlegg.js                                   0.15 kB │ gzip:  0.15 kB
+dist/client/assets/register-DNJbjfXF.js                                0.15 kB │ gzip:  0.15 kB
+dist/client/assets/forgot-password-B-Wa6Kp6.js                         0.16 kB │ gzip:  0.15 kB
+dist/client/assets/arrow-left-DhQ7PR9x.js                              0.16 kB │ gzip:  0.16 kB
+dist/client/assets/clock-3-Bf9KRS7s.js                                 0.16 kB │ gzip:  0.16 kB
+dist/client/assets/mail-DdV4MKXh.js                                    0.21 kB │ gzip:  0.20 kB
+dist/client/assets/AuthSession-Dp6ItKSx.js                             0.21 kB │ gzip:  0.18 kB
+dist/client/assets/phone-BtFJq6bN.js                                   0.32 kB │ gzip:  0.23 kB
+dist/client/assets/accountDetails-eliIoL_M.js                          0.38 kB │ gzip:  0.28 kB
+dist/client/assets/contentFormatting-BZ5gs6Tx.js                       0.39 kB │ gzip:  0.23 kB
+dist/client/assets/FirebaseAccount-Bu60eUUD.js                         0.41 kB │ gzip:  0.30 kB
+dist/client/assets/GoogleMapsLink-BnzeGpfi.js                          0.46 kB │ gzip:  0.33 kB
+dist/client/assets/calendar-days-DhcTUuZ3.js                           0.49 kB │ gzip:  0.26 kB
+dist/client/assets/EmptyState-ZlaZ9zct.js                              0.65 kB │ gzip:  0.40 kB
+dist/client/assets/CmsUnavailable-rdDzKpLX.js                          0.77 kB │ gzip:  0.47 kB
+dist/client/assets/resourceDirectory-B52Ei7Z5.js                       0.90 kB │ gzip:  0.52 kB
+dist/client/assets/SurveyCard-HOd4_pWR.js                              0.93 kB │ gzip:  0.46 kB
+dist/client/assets/projects-3aI6wwmH.js                                0.97 kB │ gzip:  0.57 kB
+dist/client/assets/surveys-CLvgelMU.js                                 0.97 kB │ gzip:  0.55 kB
+dist/client/assets/UpdateCard-B_2ImkBs.js                              1.13 kB │ gzip:  0.52 kB
+dist/client/assets/createLucideIcon-DKlHpHa5.js                        1.18 kB │ gzip:  0.69 kB
+dist/client/assets/FeaturedNewsCard-DRiY6LlC.js                        1.27 kB │ gzip:  0.55 kB
+dist/client/assets/ProjectCard-BGY-AkTY.js                             1.29 kB │ gzip:  0.55 kB
+dist/client/assets/EventCard-DyfVPWMq.js                               1.40 kB │ gzip:  0.57 kB
+dist/client/assets/_slug-BES2tC1F.js                                   2.54 kB │ gzip:  0.96 kB
+dist/client/assets/_slug-CCz7xqBS.js                                   2.61 kB │ gzip:  0.97 kB
+dist/client/assets/events-BHTNvh4_.js                                  2.65 kB │ gzip:  1.23 kB
+dist/client/assets/LocalServiceCard-DfhCadcm.js                        2.66 kB │ gzip:  1.02 kB
+dist/client/assets/updates-BO_61c6m.js                                 2.67 kB │ gzip:  1.14 kB
+dist/client/assets/get-involved-CTSMRzlL.js                            2.95 kB │ gzip:  1.26 kB
+dist/client/assets/search-C070TTVl.js                                  3.29 kB │ gzip:  1.45 kB
+dist/client/assets/AuthPage-lk7h1fwa.js                                3.62 kB │ gzip:  1.53 kB
+dist/client/assets/useMatch-BUPEJu4N.js                                5.66 kB │ gzip:  2.47 kB
+dist/client/assets/FirebaseForms-CGyA_En0.js                           5.82 kB │ gzip:  2.03 kB
+dist/client/assets/_slug-830S1JIx.js                                   5.89 kB │ gzip:  2.03 kB
+dist/client/assets/local-info-BrWg1zfn.js                              6.05 kB │ gzip:  2.33 kB
+dist/client/assets/_slug-BjsLYZWR.js                                   6.07 kB │ gzip:  2.42 kB
+dist/client/assets/account-Dw6Cuh1p.js                                 6.76 kB │ gzip:  2.44 kB
+dist/client/assets/preload-helper-DYwKYl5_.js                         10.11 kB │ gzip:  3.92 kB
+dist/client/assets/routes-D_GlZ402.js                                 13.92 kB │ gzip:  4.28 kB
+dist/client/assets/contentApi-C9aH-cUK.js                             50.63 kB │ gzip: 17.66 kB
+dist/client/assets/accountDetailsStore-OPNNe_uH.js                    88.69 kB │ gzip: 29.01 kB
+dist/client/assets/FirebaseRuntime-5-ZuXDH2.js                       110.05 kB │ gzip: 33.40 kB
+dist/client/assets/_slug-Cub9QBGh.js                                 119.24 kB │ gzip: 36.19 kB
+dist/client/assets/module-DuLhru1W.js                                260.04 kB │ gzip: 77.83 kB
+dist/client/assets/index-D2umshh0.js                                 315.45 kB │ gzip: 99.66 kB
+
+✓ built in 332ms
+vite v8.3.0 building ssr environment for production...
+transforming...
+✓ 262 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/server/assets/start-DLaC4AL1.js                         0.21 kB │ gzip:   0.17 kB
+dist/server/assets/login-Nu5V2uy0.js                         0.27 kB │ gzip:   0.21 kB
+dist/server/assets/register-DAeNkK5f.js                      0.28 kB │ gzip:   0.21 kB
+dist/server/assets/empty-plugin-adapters-CRmm9IFd.js         0.28 kB │ gzip:   0.18 kB
+dist/server/assets/forgot-password-DLZMKTRK.js               0.29 kB │ gzip:   0.21 kB
+dist/server/assets/AuthSession-DI9QhVSV.js                   0.36 kB │ gzip:   0.23 kB
+dist/server/assets/EmptyState-B_0AcSq8.js                    0.54 kB │ gzip:   0.32 kB
+dist/server/assets/PageIntro-CqmCQ4hP.js                     0.58 kB │ gzip:   0.29 kB
+dist/server/assets/contentFormatting-ByNqxSbr.js             0.62 kB │ gzip:   0.31 kB
+dist/server/assets/accountDetails-9-XuT323.js                0.64 kB │ gzip:   0.38 kB
+dist/server/assets/homeEvent-5ecmolRp.js                     0.65 kB │ gzip:   0.32 kB
+dist/server/assets/CmsUnavailable-CyyD8FY6.js                0.69 kB │ gzip:   0.39 kB
+dist/server/assets/GoogleMapsLink-i-401vJj.js                0.70 kB │ gzip:   0.42 kB
+dist/server/assets/FirebaseAccount-BBr6MhEg.js               0.71 kB │ gzip:   0.40 kB
+dist/server/assets/collectionScheduleUtils-D5x_TFk1.js       1.07 kB │ gzip:   0.54 kB
+dist/server/assets/accountDetailsStore-DSSdo55u.js           1.14 kB │ gzip:   0.51 kB
+dist/server/assets/SurveyCard-D6WOtgO_.js                    1.40 kB │ gzip:   0.59 kB
+dist/server/assets/surveys-BHLzkDR_.js                       1.57 kB │ gzip:   0.73 kB
+dist/server/assets/projects-DkQaUkNd.js                      1.58 kB │ gzip:   0.75 kB
+dist/server/assets/UpdateCard-BmYF5ipk.js                    1.67 kB │ gzip:   0.63 kB
+dist/server/assets/authConfig-Dwu_OX1-.js                    1.81 kB │ gzip:   0.87 kB
+dist/server/assets/resourceDirectory-CTS3n6oz.js             1.86 kB │ gzip:   0.78 kB
+dist/server/assets/FeaturedNewsCard-B_LxU9CN.js              1.94 kB │ gzip:   0.71 kB
+dist/server/assets/ProjectCard-CeEgip-S.js                   1.95 kB │ gzip:   0.71 kB
+dist/server/assets/EventCard-FvZG1gfI.js                     1.98 kB │ gzip:   0.71 kB
+dist/server/assets/get-involved-BEsxc8LJ.js                  3.62 kB │ gzip:   1.24 kB
+dist/server/assets/LocalServiceCard-Owr38PCG.js              3.88 kB │ gzip:   1.18 kB
+dist/server/assets/_slug-DE1vcsDw.js                         3.90 kB │ gzip:   1.20 kB
+dist/server/assets/AuthPage-C3M5OymD.js                      4.02 kB │ gzip:   1.31 kB
+dist/server/assets/FirebaseRuntime-BsHuJ-10.js               4.14 kB │ gzip:   1.52 kB
+dist/server/assets/_slug-CaCmlP4d.js                         4.24 kB │ gzip:   1.27 kB
+dist/server/assets/_slug-oT8e4vif.js                         4.36 kB │ gzip:   1.30 kB
+dist/server/assets/updates-7lrRPX2r.js                       4.76 kB │ gzip:   1.53 kB
+dist/server/assets/events-DWoG6777.js                        4.92 kB │ gzip:   1.76 kB
+dist/server/assets/search-EbcMdKVO.js                        5.66 kB │ gzip:   1.89 kB
+dist/server/assets/seoStructuredData-DMaEKzJE.js             6.68 kB │ gzip:   1.62 kB
+dist/server/assets/_tanstack-start-manifest_v-D_s9Vr7g.js    7.11 kB │ gzip:   1.32 kB
+dist/server/assets/contentApi-6RCzB28z.js                    7.80 kB │ gzip:   2.74 kB
+dist/server/assets/FirebaseForms-CMnMngNC.js                 8.53 kB │ gzip:   2.42 kB
+dist/server/assets/_slug-B9IBZw_2.js                         8.90 kB │ gzip:   2.79 kB
+dist/server/assets/_slug-CYv1EDcG.js                         9.15 kB │ gzip:   2.39 kB
+dist/server/assets/contentApi-D1GAyGsQ.js                   10.13 kB │ gzip:   2.44 kB
+dist/server/assets/account-C1RTxV38.js                      10.83 kB │ gzip:   2.92 kB
+dist/server/assets/local-info-vuH4Oano.js                   11.05 kB │ gzip:   3.18 kB
+dist/server/assets/routes-DJi_Metd.js                       17.64 kB │ gzip:   3.95 kB
+dist/server/assets/searchModel-Cu0eAwaW.js                  33.94 kB │ gzip:   7.38 kB
+dist/server/server.js                                      247.90 kB │ gzip:  58.23 kB
+dist/server/assets/router-DZCbUmx_.js                      602.14 kB │ gzip: 143.04 kB
+
+✓ built in 208ms
+[WebServer] $ vite preview --host "127.0.0.1" --port "4173" --strictPort
+[WebServer] (node:71730) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 57 tests using 6 workers
+
+(node:71761) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71757) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71758) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71759) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/e2e/auth.spec.ts:3:1 › account pages and navigation stay disabled without a feature flag (273ms)
+  ✓   4 [desktop-chromium] › tests/e2e/auth.spec.ts:60:1 › unconfigured Firebase offers an honest setup state without collecting credentials (306ms)
+  ✓   3 [desktop-chromium] › tests/e2e/auth.spec.ts:76:1 › account navigation stays reachable at a 320px phone width (377ms)
+  ✓   5 [desktop-chromium] › tests/e2e/auth.spec.ts:95:1 › repeated feature flags stay enabled through router navigation (453ms)
+  ✓   2 [desktop-chromium] › tests/e2e/community-hub.spec.ts:3:1 › shows researched community content and supports primary navigation (512ms)
+  ✓   6 [desktop-chromium] › tests/e2e/auth.spec.ts:25:1 › query flag enables linked account pages and survives public navigation (719ms)
+  ✓  10 [desktop-chromium] › tests/e2e/community-hub.spec.ts:285:1 › uses consistent resident labels and honest contribution paths (358ms)
+  ✓   7 [desktop-chromium] › tests/e2e/community-hub.spec.ts:99:1 › opens event and survey detail pages from their listings (564ms)
+  ✓  11 [desktop-chromium] › tests/e2e/community-hub.spec.ts:310:1 › provides page-specific titles and canonical URLs (423ms)
+  ✓  13 [desktop-chromium] › tests/e2e/community-hub.spec.ts:381:1 › unknown routes have a useful recovery path (151ms)
+  ✓  12 [desktop-chromium] › tests/e2e/community-hub.spec.ts:343:1 › detail pages offer a way back when content is unavailable (288ms)
+  ✓   9 [desktop-chromium] › tests/e2e/community-hub.spec.ts:222:1 › shows the qualified Thorntons bin schedule and PDF actions (779ms)
+  -  17 [desktop-chromium] › tests/e2e/featured-news-listing.spec.ts:60:1 › capture featured News on desktop and mobile
+  -  19 [desktop-chromium] › tests/e2e/featured-news.spec.ts:57:1 › capture featured news on desktop and mobile
+  ✓  15 [desktop-chromium] › tests/e2e/contact-cards.spec.ts:60:1 › each contact card supports whole-card navigation and a visible keyboard focus (1.1s)
+  ✓  18 [desktop-chromium] › tests/e2e/featured-news.spec.ts:7:1 › featured news stands out, reflows and opens through one keyboard-accessible story link (1.2s)
+  ✓  14 [desktop-chromium] › tests/e2e/contact-cards.spec.ts:5:1 › contact cards align the icon with the title and give the description its own readable row (1.5s)
+  ✓  16 [desktop-chromium] › tests/e2e/featured-news-listing.spec.ts:9:1 › News and homepage agree on the newest feature when multiple stories are selected (1.5s)
+  ✓  20 [desktop-chromium] › tests/e2e/home-panel-design.spec.ts:15:1 › contact guidance uses shared typography with comfortable space for each destination (1.3s)
+  ✓  21 [desktop-chromium] › tests/e2e/home-panel-design.spec.ts:66:1 › everyday service tiles have one icon and a lighter label without redundant arrows (551ms)
+  ✓   8 [desktop-chromium] › tests/e2e/community-hub.spec.ts:146:1 › finds local services by need and category (2.8s)
+  ✓  22 [desktop-chromium] › tests/e2e/home-panel-design.spec.ts:83:1 › featured event action rests at the foot of its card with space below the description (737ms)
+  ✓  25 [desktop-chromium] › tests/e2e/home-panel-design.spec.ts:186:1 › card badges share casing, spacing and typography across home and listing pages (504ms)
+  ✓  24 [desktop-chromium] › tests/e2e/home-panel-design.spec.ts:167:1 › news without photography gives the media space back to headlines (707ms)
+  -  28 [desktop-chromium] › tests/e2e/home-panel-design.spec.ts:333:1 › capture the news and project redesign on desktop and mobile
+  ✓  23 [desktop-chromium] › tests/e2e/home-panel-design.spec.ts:122:1 › latest updates have relaxed row spacing and share heading weight with listing cards (829ms)
+  ✓  29 [desktop-chromium] › tests/e2e/image-loading.spec.ts:4:3 › public images fit a small transfer budget at 1440px (363ms)
+  ✓  30 [desktop-chromium] › tests/e2e/image-loading.spec.ts:4:3 › public images fit a small transfer budget at 390px (315ms)
+  ✓  32 [desktop-chromium] › tests/e2e/layout.desktop.spec.ts:62:1 › homepage search finds public updates, projects, events, consultations and services (572ms)
+  ✓  26 [desktop-chromium] › tests/e2e/home-panel-design.spec.ts:220:1 › consultation badges and the details action remain fully exposed inside the homepage panel (1.2s)
+  ✓  31 [desktop-chromium] › tests/e2e/layout.desktop.spec.ts:7:1 › the homepage follows the desktop reference with aligned highlights and quick services (637ms)
+  ✓  34 [desktop-chromium] › tests/e2e/layout.desktop.spec.ts:130:1 › home and inner pages share the typography scale (485ms)
+  ✓  33 [desktop-chromium] › tests/e2e/layout.desktop.spec.ts:108:1 › responsive homepage avoids overflow at phone, tablet and desktop widths (907ms)
+  ✓  38 [desktop-chromium] › tests/e2e/layout.desktop.spec.ts:285:1 › trades shortcut opens the directory with the correct filter (431ms)
+  ✓  36 [desktop-chromium] › tests/e2e/layout.desktop.spec.ts:237:1 › project summaries retain readable text width when imagery is absent (627ms)
+  ✓  37 [desktop-chromium] › tests/e2e/layout.desktop.spec.ts:258:1 › image credit stays clear of shortcuts when the hero navigation wraps (738ms)
+  ✓  35 [desktop-chromium] › tests/e2e/layout.desktop.spec.ts:159:1 › header uses readable live lettering with a smaller muted subtitle (830ms)
+  ✓  42 [desktop-chromium] › tests/e2e/news-order.spec.ts:9:1 › landing page separates the editorial feature from recent news (236ms)
+  ✓  43 [desktop-chromium] › tests/e2e/news-order.spec.ts:23:1 › news page features the newest editorial pick above the chronological grid (209ms)
+  ✓  41 [desktop-chromium] › tests/e2e/news-filters.spec.ts:79:1 › news controls work at narrow widths and capture desktop and mobile review (559ms)
+  ✓  45 [desktop-chromium] › tests/e2e/news-wording.spec.ts:45:1 › News stays accessible in mobile navigation (439ms)
+  ✓  47 [desktop-chromium] › tests/e2e/search.spec.ts:113:1 › desktop header offers one search control and submits its query (285ms)
+  ✓  40 [desktop-chromium] › tests/e2e/news-filters.spec.ts:61:1 › invalid filters fall back safely and empty categories offer recovery (1.1s)
+  ✓  44 [desktop-chromium] › tests/e2e/news-wording.spec.ts:5:1 › residents browse News through navigation, search and article pages (931ms)
+  ✓  48 [desktop-chromium] › tests/e2e/search.spec.ts:136:1 › reuses the site header branding and footer (251ms)
+  ✓  49 [desktop-chromium] › tests/e2e/search.spec.ts:169:1 › shares heading and body typography with the updates page and prioritises services (272ms)
+  ✓  51 [desktop-chromium] › tests/e2e/site-head.spec.ts:3:1 › exposes site icons that load successfully (224ms)
+  ✓  52 [desktop-chromium] › tests/e2e/site-head.spec.ts:20:1 › names the header brand link from its visible text (214ms)
+  ✓  39 [desktop-chromium] › tests/e2e/news-filters.spec.ts:10:1 › residents filter and sort News with shareable URLs and browser history (1.7s)
+(node:71869) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71870) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71871) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  55 [mobile-chromium] › tests/e2e/layout.mobile.spec.ts:99:1 › the local highlight uses the full card width without overlapping facts (308ms)
+  ✓  50 [desktop-chromium] › tests/e2e/search.spec.ts:224:3 › desktop design review › uses shared page and card layouts with loaded thumbnails (1.0s)
+  ✓  53 [mobile-chromium] › tests/e2e/layout.mobile.spec.ts:5:1 › the homepage follows the mobile reference using the header navigation (461ms)
+  ✓  54 [mobile-chromium] › tests/e2e/layout.mobile.spec.ts:58:1 › the mobile navigation can be dismissed accessibly (557ms)
+(node:71893) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  56 [mobile-chromium] › tests/e2e/search.mobile.spec.ts:4:1 › phone search keeps cards and filters usable without horizontal overflow (313ms)
+  ✓  57 [mobile-chromium] › tests/e2e/search.mobile.spec.ts:35:1 › captures the phone design with loaded thumbnails (767ms)
+  ✓  46 [desktop-chromium] › tests/e2e/search.spec.ts:4:1 › search submits, filters with accurate counts, restores URL state, clears and opens results (5.5s)
+  ✓  27 [desktop-chromium] › tests/e2e/home-panel-design.spec.ts:263:1 › news and project rows expose dates, categories, full titles and a single generous link (14.3s)
+
+  3 skipped
+  54 passed (18.7s)
+$ playwright test --config playwright.firebase.config.ts
+[WebServer] $ bun run build:content-editor && vite build
+[WebServer] $ bun scripts/build-content-editor.ts
+[WebServer] (node:71953) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] $ vite preview --host "127.0.0.1" --port "4287" --strictPort
+[WebServer] (node:71957) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 2 workers
+
+(node:71980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71979) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/firebase/account-details.spec.ts:214:1 › direct URLs stay private and the form fits a 320px phone (2.9s)
+  ✓   3 [desktop] › tests/firebase/account-details.spec.ts:245:1 › the phone form presents its fields and save action without a long preamble (2.0s)
+  ✓   2 [desktop] › tests/firebase/account-details.spec.ts:96:1 › private location details can be saved, reloaded, edited, retried and removed (5.8s)
+  ✓   4 [desktop] › tests/firebase/account-details.spec.ts:264:1 › the desktop account form keeps a readable line length (1.9s)
+  ✓   6 [desktop] › tests/firebase/auth.spec.ts:39:1 › registration sends verification and reset requests use Firebase email actions (1.9s)
+  ✓   7 [desktop] › tests/firebase/auth.spec.ts:76:1 › configured social buttons and small viewports stay usable (901ms)
+  ✓   5 [desktop] › tests/firebase/auth.spec.ts:4:1 › resident login persists across reload and supports profile updates and sign-out (4.0s)
+(node:72080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72081) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   9 [mobile] › tests/firebase/account-details.spec.ts:214:1 › direct URLs stay private and the form fits a 320px phone (2.9s)
+  ✓  10 [mobile] › tests/firebase/account-details.spec.ts:245:1 › the phone form presents its fields and save action without a long preamble (2.0s)
+  ✓   8 [mobile] › tests/firebase/account-details.spec.ts:96:1 › private location details can be saved, reloaded, edited, retried and removed (5.9s)
+  ✓  11 [mobile] › tests/firebase/account-details.spec.ts:264:1 › the desktop account form keeps a readable line length (2.0s)
+  ✓  13 [mobile] › tests/firebase/auth.spec.ts:39:1 › registration sends verification and reset requests use Firebase email actions (2.8s)
+  ✓  14 [mobile] › tests/firebase/auth.spec.ts:76:1 › configured social buttons and small viewports stay usable (957ms)
+  ✓  12 [mobile] › tests/firebase/auth.spec.ts:4:1 › resident login persists across reload and supports profile updates and sign-out (4.9s)
+
+  14 passed (23.4s)
+[szabototo89/chatgpt-plugin-for-woodbrook 81e3e1b] feat(web): add validated ChatGPT content reviews
+ Committer: Tamas Szabo <tszabo@MAC-54A7A0.station>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 27 files changed, 2294 insertions(+), 22 deletions(-)
+ create mode 100644 apps/web/playwright.content-editor.config.ts
+ create mode 100644 apps/web/scripts/build-content-editor.ts
+ create mode 100644 apps/web/src/features/content-editor/editorBackend.test.ts
+ create mode 100644 apps/web/src/features/content-editor/editorBackend.ts
+ create mode 100644 apps/web/src/features/content-editor/editorMcp.test.ts
+ create mode 100644 apps/web/src/features/content-editor/editorMcp.ts
+ create mode 100644 apps/web/src/features/content-editor/editorSnapshot.test.ts
+ create mode 100644 apps/web/src/features/content-editor/editorSnapshot.ts
+ create mode 100644 apps/web/src/features/content-editor/editorValidation.test.ts
+ create mode 100644 apps/web/src/features/content-editor/editorValidation.ts
+ create mode 100644 apps/web/src/features/content-editor/review.html
+ create mode 100644 apps/web/src/features/content-editor/review.ts
+ create mode 100644 apps/web/src/routes/api/content-editor-mcp.ts
+ create mode 100644 apps/web/tests/content-editor/review.spec.ts

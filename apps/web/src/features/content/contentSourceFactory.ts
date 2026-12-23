@@ -30,9 +30,9 @@ function readEnv(
   return found ?? '';
 }
 
-export function createContentSource(
+export function createSanityContentSource(
   environment: ContentEnvironment = process.env,
-): ContentSource {
+): SanityContentSource {
   const configuredSource = environment.CONTENT_SOURCE?.trim() || 'sanity';
 
   if (configuredSource === 'sanity') {
@@ -59,4 +59,10 @@ export function createContentSource(
   }
 
   throw new Error(`Unsupported CONTENT_SOURCE "${configuredSource}".`);
+}
+
+export function createContentSource(
+  environment: ContentEnvironment = process.env,
+): ContentSource {
+  return createSanityContentSource(environment);
 }

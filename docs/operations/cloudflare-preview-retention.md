@@ -62,6 +62,13 @@ The implementer must refresh their review links or manually remove the
 isolated temporary scripts after the retention window. This is a recorded
 Worker cleanup gap; no automated enforcement is claimed.
 
+The Woodbrook Content plugin preview uses `woodbrook-chatgpt-01a2a326`, created
+on 23 December 2026. Its seven-day refresh/removal date is 30 December 2026.
+It is a standalone Worker with a labelled fixture website and the read-only
+editor review endpoint. Refresh the Worker and plugin connection while review
+continues; do not remove it solely because the agent session ends. The same
+manual Worker cleanup limitation applies.
+
 ### Pages protections
 
 Cloudflare Pages protects aliases and the latest deployment of a branch. The

@@ -38,6 +38,8 @@ const config = defineConfig(({ mode }) => {
           'src/test-utils/**',
           'src/routeTree.gen.ts',
           'src/build.d.ts',
+          // Browser-only MCP entrypoint verified by Playwright in a host iframe.
+          'src/features/content-editor/review.ts',
         ],
         thresholds: {
           statements: 90,

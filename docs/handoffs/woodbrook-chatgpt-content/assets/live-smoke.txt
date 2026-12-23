@@ -1,0 +1,5 @@
+Website 200; sample notice present
+{"server":{"name":"woodbrook-content","version":"0.1.0"}}
+{"tools":["get_content_contract","review_content"]}
+{"liveReview":{"valid":true,"type":"event","document":{"title":"Sample preview event","slug":{"_type":"slug","current":"sample-preview-verification-01a2a326"},"summary":"Unpersisted sample for validation only.","startsAt":"2027-01-16T10:00:00Z","location":"Sample venue","sourceUrl":"https://example.com/sample","sourceReviewedOn":"2026-12-23","featured":false},"issues":[],"operation":"create","projectId":"ca34quae","dataset":"production","checkedAt":"2026-12-23T14:21:31.014Z","saved":false}}
+{"mimeType":"text/html;profile=mcp-app","htmlBytes":498936}

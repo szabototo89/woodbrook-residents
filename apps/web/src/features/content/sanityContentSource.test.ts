@@ -4,12 +4,69 @@ import { SanityContentSource } from './sanityContentSource';
 
 afterEach(() => vi.unstubAllGlobals());
 
+test('editor identity reads allow repairing malformed copy without fetching private records', async () => {
+  const fetchMock = vi.fn(async (input: string) => {
+    const query = new URL(input).searchParams.get('query') ?? '';
+    return sanityResponse(
+      query.includes('_type == "siteSetting"')
+        ? [{ _id: 'siteSetting' }]
+        : query.includes('_type == "update"')
+          ? [
+              {
+                _id: 'broken-update',
+                slug: { current: 'repair-me' },
+                kind: 'bad',
+                publishedOn: null,
+              },
+            ]
+          : [],
+    );
+  });
+  vi.stubGlobal('fetch', fetchMock);
+  const index = await new SanityContentSource({
+    projectId: 'ca34quae',
+    dataset: 'production',
+    apiVersion: '2025-09-01',
+  }).loadIdentitySnapshot();
+  expect(index.updates).toEqual([
+    {
+      documentId: 'broken-update',
+      slug: 'repair-me',
+      relatedProjectId: undefined,
+    },
+  ]);
+  expect(index.siteSettingIds).toEqual(['siteSetting']);
+  expect(JSON.stringify(index)).not.toContain('kind');
+  expect(fetchMock).toHaveBeenCalledTimes(6);
+  for (const [input] of fetchMock.mock.calls) {
+    const query = new URL(input).searchParams.get('query') ?? '';
+    expect(query).not.toContain('issueReport');
+    expect(query).not.toContain('body');
+    expect(query).toContain('!(_id in path("drafts.**"))');
+    expect(query).toContain('!(_id in path("versions.**"))');
+  }
+});
+
 function sanityResponse(result: unknown) {
   return new Response(JSON.stringify({ result }), {
     status: 200,
     headers: { 'Content-Type': 'application/json' },
   });
 }
+
+test('editor identity reads fail closed on malformed API payloads', async () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => sanityResponse({ error: 'not-an-index' })),
+  );
+  await expect(
+    new SanityContentSource({
+      projectId: 'ca34quae',
+      dataset: 'production',
+      apiVersion: '2025-09-01',
+    }).loadIdentitySnapshot(),
+  ).rejects.toThrow();
+});
 
 test('SanityContentSource loads every canonical collection into one snapshot', async () => {
   const fetchMock = vi.fn(async (input: string | URL | Request) => {

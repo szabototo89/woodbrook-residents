@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "woodbrook-content",
+  "version": "0.1.1",
+  "description": "Manage public Woodbrook content through website backend checks and each editor's Sanity account.",
+  "author": { "name": "Woodbrook Residents" },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Woodbrook Content",
+        "shortDescription": "Edit Woodbrook content",
+        "longDescription": "Create, review, edit and delete public Woodbrook content in ChatGPT. Checks website field rules, public routes and project references before the authenticated Sanity workflow. Drafts and publishing remain separate actions.",
+        "developerName": "Woodbrook Residents",
+        "category": "Productivity",
+        "capabilities": ["Interactive"],
+        "logo": "assets/icon.svg",
+        "composerIcon": "assets/icon.svg",
+        "defaultPrompt": "Help me manage Woodbrook website content."
+      }
+    }
+  }
+}

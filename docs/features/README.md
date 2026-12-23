@@ -16,6 +16,7 @@
 - [Mobile iOS and web renderers](mobile-ios-web-renderers.md) — Available
 - [Build-time content sources](build-time-content-sources.md) — Available
 - [Sanity Studio content](sanity-studio-content.md) — Available
+- [Woodbrook content in ChatGPT](woodbrook-chatgpt-content.md) — In progress
 - [Developer dashboard](developer-dashboard.md) — Available
 - [All-project development launcher](all-project-dev-launcher.md) — Available
 - [One React component per file](react-one-component.md) — Available

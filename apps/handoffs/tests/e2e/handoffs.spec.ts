@@ -15,7 +15,7 @@ test('repository MDX handoffs open with tables, checklists and rendered C4 diagr
     await expect(cards.first()).toBeVisible();
     const totalHandoffs = await cards.count();
     await expect(cards.first()).toContainText(
-      /Complete|In progress|Ready for review/,
+      /Complete|In progress|Ready for review|Blocked/,
     );
     await expect(cards.first()).toContainText(
       /Updated \d{1,2} [A-Z][a-z]{2} \d{4}, \d{2}:\d{2} UTC/,
@@ -172,10 +172,13 @@ test('the index searches, filters by update time and sorts', async ({
   const originalTitles = await cards.locator('h2').allTextContents();
   const totalHandoffs = originalTitles.length;
 
+  const blockedCount = await cards.filter({ hasText: /^Blocked/ }).count();
   await search.fill('blocked');
-  await expect(cards).toHaveCount(1);
-  await expect(cards.first()).toContainText('Clerk accounts');
-  await expect(count).toHaveText(`1 of ${totalHandoffs} handoffs`);
+  await expect(cards).toHaveCount(blockedCount);
+  await expect(cards.filter({ hasText: 'Clerk accounts' })).toHaveCount(1);
+  await expect(count).toHaveText(
+    `${blockedCount} of ${totalHandoffs} handoffs`,
+  );
 
   await search.fill('rare-term');
   await expect(

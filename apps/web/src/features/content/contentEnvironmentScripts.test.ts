@@ -25,7 +25,7 @@ test('content environment scripts runs the static build through the content-awar
   );
 
   expect(webPackage.scripts['build:static']).toBe(
-    'bun scripts/build-static.ts',
+    'bun run build:content-editor && bun scripts/build-static.ts',
   );
 });
 
@@ -34,7 +34,9 @@ test('web development has no Sheets command', () => {
     readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'),
   );
 
-  expect(webPackage.scripts['dev']).toBe('vite dev --port 3000');
+  expect(webPackage.scripts['dev']).toBe(
+    'bun run build:content-editor && vite dev --port 3000',
+  );
   expect(webPackage.scripts['dev:sheets']).toBeUndefined();
 });
 

@@ -16,6 +16,7 @@ playwright-report/
 test-results/
 *.log
 *.tsbuildinfo
+apps/web/src/features/content-editor/review.generated.ts
 
 apps/laura-faichney-web/lighthouse-reports/*.report.json
 apps/laura-faichney-web/lighthouse-reports/*.report.html
