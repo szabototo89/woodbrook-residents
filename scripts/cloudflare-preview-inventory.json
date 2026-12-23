@@ -42,6 +42,13 @@
       "kind": "pages",
       "previewMechanism": "pages-deployments",
       "sourcePath": "apps/design-proposals/projects/spotless-dog-grooming-warm"
+    },
+    {
+      "name": "woodbrook-content",
+      "kind": "worker",
+      "previewMechanism": "none",
+      "sourcePath": "apps/web/wrangler.content-editor.jsonc",
+      "note": "Permanent plugin review Worker. Temporary woodbrook-content-production-preview requires manual refresh/removal after seven days; standalone Worker cleanup remains unsupported."
     }
   ]
 }

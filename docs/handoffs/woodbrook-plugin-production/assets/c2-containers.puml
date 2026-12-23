@@ -1,0 +1,24 @@
+' Generated from docs/architecture/c4-model.json. Run bun run --cwd apps/handoffs c4:generate.
+@startuml
+!pragma layout smetana
+!include <C4/C4_Container>
+LAYOUT_TOP_DOWN()
+skinparam defaultFontName SansSerif
+skinparam nodesep 45
+skinparam ranksep 45
+title Plugin production hosting — C2 — changes from 45d0eeb
+
+System_Ext(sanity_editor_mcp, "Sanity MCP service", "Checks deployed schemas and editor permissions")
+System_Ext(sanity_content_lake, "Sanity Content Lake", "Stores published community content and editor drafts")
+System_Boundary(woodbrook_system, "Woodbrook community website") {
+  Container(woodbrook_editor_app, "Woodbrook Content plugin", "ChatGPT skill and MCP App", "Reviews content and requests editor actions in ChatGPT")
+  Container(editor_production_host, "[ADDED] Plugin review host", "Cloudflare Worker", "Serves the plugin independently of public website builds\nChange: New independent deployment.")
+}
+
+Rel(woodbrook_editor_app, editor_production_host, "[ADDED] Requests backend review through ChatGPT\nChange: Independent of static website generation.", "MCP/HTTPS")
+Rel(editor_production_host, sanity_content_lake, "[ADDED] Reads published identity and reference index\nChange: Independent of static website generation.", "HTTPS/GROQ")
+Rel(woodbrook_editor_app, sanity_editor_mcp, "Requests editor operations through ChatGPT", "MCP/OAuth")
+Rel(sanity_editor_mcp, sanity_content_lake, "Applies validated operations to", "Sanity APIs")
+SHOW_LEGEND()
+footer [ADDED] New; [CHANGED] Modified; [REMOVED] Retired; Unmarked = unchanged context
+@enduml

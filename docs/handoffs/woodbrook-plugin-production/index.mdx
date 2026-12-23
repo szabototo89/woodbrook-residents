@@ -1,0 +1,78 @@
+import containers from './assets/c2-containers.puml?raw';
+import containersImage from './assets/c2-containers.svg';
+import components from './assets/c3-components.puml?raw';
+import componentsImage from './assets/c3-components.svg';
+
+export const metadata = {
+  title: 'Independent production hosting for the Woodbrook plugin',
+  status: 'in progress',
+  agent: 'codex',
+  session: '01a2a326-a1a1-7813-afc7-361cd62adc14',
+  worktree:
+    '/Users/tszabo/orca/workspaces/woodbrook/chatgpt-plugin-for-woodbrook',
+  branch: 'szabototo89/chatgpt-plugin-for-woodbrook',
+  commit: '45d0eebc30300401b5bc1a23aa0727fd96addc5a',
+  updatedAt: '2026-12-23T18:50:00Z',
+  summary:
+    'Separates plugin deployment from the static website build so malformed editorial copy cannot block the review service.',
+};
+
+## Goal
+
+Deploy the Woodbrook plugin for ChatGPT mobile and web without changing published CMS data. Keep editor-owned Sanity authentication and the existing validation rules.
+
+## Technical changes
+
+Baseline: `45d0eebc30300401b5bc1a23aa0727fd96addc5a`. The working-tree delta adds independent hosting; the delivery PR records the deployed commit.
+
+| Area              | Before                                      | After                                                     | Why                                                          | Code                                                              |
+| ----------------- | ------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------- |
+| Deployment        | Plugin shares the static website deployment | Dedicated Worker builds only the existing review resource | Incomplete published articles no longer block plugin hosting | `apps/web/wrangler.content-editor.jsonc`, `apps/web/package.json` |
+| Request handling  | Website Worker needs an asset binding       | Standalone handler serves `/mcp` without website assets   | Preserve the existing public website deployment              | `apps/web/src/features/content-editor/pluginWorker.ts`            |
+| Validation        | Shared contracts and public identity checks | Same logic and Sanity target                              | Preserve data checks and editor permissions                  | `editorMcp.ts`, `editorBackend.ts`                                |
+| Plugin connection | Temporary preview endpoint                  | Permanent production endpoint                             | Same remote tools on ChatGPT mobile and web                  | `plugins/woodbrook-content/mcp.json`                              |
+
+The Worker has no mutation tools or editor tokens. Each editor connects to Sanity separately. This deployment does not fix or alter the incomplete published article; the public website retains its existing validation and deployment path.
+
+## Architecture changes
+
+The plugin review host is a separate Cloudflare Worker. Model Context Protocol (MCP) connects ChatGPT to its read-only tools. The plugin card and Sanity OAuth workflow are unchanged.
+
+| Level | Change                                                                  | Evidence                                         |
+| ----- | ----------------------------------------------------------------------- | ------------------------------------------------ |
+| C1    | Unchanged: same editor, ChatGPT, Woodbrook and Sanity system boundaries | Existing system context; no new external service |
+| C2    | Adds an independent plugin review host                                  | Container diagram                                |
+| C3    | Adds request dispatch to reused validation logic                        | Component diagram and `pluginWorker.ts`          |
+
+<PlantUmlDiagram
+  title="C2: Independent plugin deployment"
+  source={containers}
+  image={containersImage}
+/>
+
+Change: plugin review now deploys without static website assets; Sanity operations still use the editor connection.
+
+<PlantUmlDiagram
+  title="C3: Standalone request dispatch"
+  source={components}
+  image={componentsImage}
+/>
+
+Change: a small Worker wrapper calls the same review service and public identity loader. Validation responsibilities remain unchanged.
+
+## Verification
+
+| Check                         | Result  | Evidence                                                                                                                  |
+| ----------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| TDD                           | PASS    | New Worker tests failed before implementation; 70 focused backend tests now pass.                                         |
+| Typecheck                     | PASS    | `bun run --cwd apps/web typecheck` exits 0.                                                                               |
+| Public data                   | PASS    | No CMS writes; known incomplete update remains untouched.                                                                 |
+| Preview                       | NOT RUN | Independent preview deployment and verification in progress.                                                              |
+| Repository build and hook     | NOT RUN | Required build and normal commit hook pending.                                                                            |
+| Production and saved plugin   | NOT RUN | Deploy and read back the permanent connection after verification.                                                         |
+| Native ChatGPT authentication | NOT RUN | Requires the editor's Sanity sign-in; remote hosting does not certify live CRUD.                                          |
+| UI                            | PASS    | Existing responsive review card unchanged; prior five Playwright host tests cover desktop, phone, actions and safe areas. |
+
+## Next steps
+
+Verify the isolated preview, deploy the permanent Worker, and update the saved private plugin to version 0.1.2. Native sign-in and live editorial CRUD remain separate verification steps.

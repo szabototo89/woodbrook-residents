@@ -694,6 +694,20 @@
       "description": "Supplies the sandboxed review card",
       "technology": "HTML and MCP Apps SDK",
       "parent": "woodbrook_host"
+    },
+    "editor_production_host": {
+      "kind": "container",
+      "name": "Plugin review host",
+      "description": "Serves the plugin independently of public website builds",
+      "technology": "Cloudflare Worker",
+      "parent": "woodbrook_system"
+    },
+    "editor_production_dispatch": {
+      "kind": "component",
+      "name": "Standalone plugin request handler",
+      "description": "Dispatches MCP requests to shared review and validation logic",
+      "technology": "TypeScript",
+      "parent": "editor_production_host"
     }
   },
   "relationships": {
@@ -1426,6 +1440,24 @@
       "to": "sanity_editor_mcp",
       "label": "Requests editor operations through ChatGPT",
       "technology": "MCP/OAuth"
+    },
+    "plugin_production_review": {
+      "from": "woodbrook_editor_app",
+      "to": "editor_production_host",
+      "label": "Requests backend review through ChatGPT",
+      "technology": "MCP/HTTPS"
+    },
+    "production_review_sanity": {
+      "from": "editor_production_host",
+      "to": "sanity_content_lake",
+      "label": "Reads published identity and reference index",
+      "technology": "HTTPS/GROQ"
+    },
+    "production_dispatch_sanity": {
+      "from": "editor_production_dispatch",
+      "to": "sanity_content_lake",
+      "label": "Loads public identities through the shared source",
+      "technology": "HTTPS/GROQ"
     }
   },
   "diagrams": {
@@ -3073,6 +3105,70 @@
           "editor_endpoint_resource": {
             "status": "added",
             "description": "New editor workflow interaction."
+          }
+        }
+      }
+    },
+    "plugin_production_c2": {
+      "level": "C2",
+      "scope": "woodbrook_system",
+      "title": "Plugin production hosting \u2014 C2 \u2014 changes from 45d0eeb",
+      "handoff": "woodbrook-plugin-production",
+      "source": "docs/handoffs/woodbrook-plugin-production/assets/c2-containers.puml",
+      "elements": [
+        "woodbrook_editor_app",
+        "editor_production_host",
+        "sanity_editor_mcp",
+        "sanity_content_lake"
+      ],
+      "relationships": [
+        "plugin_production_review",
+        "production_review_sanity",
+        "editor_plugin_sanity",
+        "sanity_editor_lake"
+      ],
+      "changes": {
+        "elements": {
+          "editor_production_host": {
+            "status": "added",
+            "description": "New independent deployment."
+          }
+        },
+        "relationships": {
+          "plugin_production_review": {
+            "status": "added",
+            "description": "Independent of static website generation."
+          },
+          "production_review_sanity": {
+            "status": "added",
+            "description": "Independent of static website generation."
+          }
+        }
+      }
+    },
+    "plugin_production_c3": {
+      "level": "C3",
+      "scope": "editor_production_host",
+      "title": "Plugin production hosting \u2014 C3 \u2014 changes from 45d0eeb",
+      "handoff": "woodbrook-plugin-production",
+      "source": "docs/handoffs/woodbrook-plugin-production/assets/c3-components.puml",
+      "elements": ["editor_production_dispatch", "sanity_content_lake"],
+      "relationships": ["production_dispatch_sanity"],
+      "changes": {
+        "elements": {
+          "editor_production_host": {
+            "status": "added",
+            "description": "New independent deployment."
+          },
+          "editor_production_dispatch": {
+            "status": "added",
+            "description": "New independent deployment."
+          }
+        },
+        "relationships": {
+          "production_dispatch_sanity": {
+            "status": "added",
+            "description": "Independent of static website generation."
           }
         }
       }

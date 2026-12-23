@@ -1,9 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "woodbrook-content",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Manage public Woodbrook content through website backend checks and each editor's Sanity account.",
-  "author": { "name": "Woodbrook Residents" },
+  "author": {
+    "name": "Woodbrook Residents"
+  },
   "extensions": {
     "com.openai": {
       "interface": {

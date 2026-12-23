@@ -636,14 +636,17 @@ test('the checked-in inventory covers every deployed Cloudflare app', () => {
     ].filter((name): name is string => name !== undefined);
   });
 
-  const workerName = /^\s*"name":\s*"([^"]+)"/m.exec(
-    readFileSync(join(repositoryRoot, 'wrangler.jsonc'), 'utf8'),
-  )?.[1];
-  if (workerName === undefined) {
-    throw new Error('wrangler.jsonc must declare a Worker name');
-  }
-
-  expect([...deployedProjects, workerName].sort()).toEqual(
+  const workerNames = [
+    'wrangler.jsonc',
+    'apps/web/wrangler.content-editor.jsonc',
+  ].map((config) => {
+    const name = /^\s*"name":\s*"([^"]+)"/m.exec(
+      readFileSync(join(repositoryRoot, config), 'utf8'),
+    )?.[1];
+    if (!name) throw new Error(`${config} must declare a Worker name`);
+    return name;
+  });
+  expect([...deployedProjects, ...workerNames].sort()).toEqual(
     [...registeredNames].sort(),
   );
 });

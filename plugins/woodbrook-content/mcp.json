@@ -3,13 +3,25 @@
   "mcpServers": {
     "woodbrook-review": {
       "type": "streamable-http",
-      "url": "https://woodbrook-chatgpt-01a2a326.shankill.workers.dev/api/content-editor-mcp",
-      "extensions": { "com.openai": { "auth": { "type": "none" } } }
+      "url": "https://woodbrook-content.shankill.workers.dev/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     },
     "sanity": {
       "type": "streamable-http",
       "url": "https://mcp.sanity.io",
-      "extensions": { "com.openai": { "auth": { "type": "oauth" } } }
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth"
+          }
+        }
+      }
     }
   }
 }

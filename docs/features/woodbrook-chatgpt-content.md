@@ -26,6 +26,8 @@ As a Woodbrook editor, I want to add, edit and delete website content from ChatG
 - The review card works at desktop and phone widths without horizontal scrolling.
 - Live create/edit/delete and publish checks pass in disposable test content before status changes to Available.
 
+The review service has its own production Worker at `https://woodbrook-content.shankill.workers.dev/mcp`. Deploying it does not build the static website or modify Sanity records. The same remote connection serves ChatGPT mobile and web.
+
 ## Scope
 
 Only project `ca34quae`, dataset `production`, and the six public website content types are in scope. Private issue reports, accounts, schema administration, dataset changes and automatic production deployment are excluded. The public review endpoint only checks caller-supplied candidate data against published content. Sanity remains the authority for permissions and writes. Workflow preflight does not restrict other authenticated Sanity clients.

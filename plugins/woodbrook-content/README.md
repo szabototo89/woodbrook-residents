@@ -22,18 +22,13 @@ The review card works in a sandboxed MCP App iframe and requests actions through
 chat. The backend review has no write tools. Sanity remains the authority for
 editor permissions and mutations. Private issue reports are outside the workflow.
 
-## Preview connection
+## Production connection
 
-This package currently uses the temporary review endpoint:
-
-<https://woodbrook-chatgpt-01a2a326.shankill.workers.dev/api/content-editor-mcp>
-
-The website preview displays sourced repository test fixtures and a sample notice.
-Backend candidate review uses the real published identity/reference index. It does
-not mutate content. The temporary Worker must be refreshed or removed after seven
-days. Before regular use, merge and deploy the reviewed backend through the normal
-workflow, verify its production endpoint, then update and resave the plugin. Do
-not silently substitute an undeployed production endpoint.
+The review service runs independently at <https://woodbrook-content.shankill.workers.dev/mcp>.
+Run `bun run --cwd apps/web deploy:content-editor` to build its review card and deploy it.
+It does not build static website pages, need editor credentials or modify CMS data.
+Sanity OAuth remains a separate connection for each editor. The same remote service
+and responsive review card serve ChatGPT web and mobile.
 
 ## Build and verification
 
