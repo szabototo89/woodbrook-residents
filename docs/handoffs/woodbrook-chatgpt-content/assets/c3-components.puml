@@ -1,0 +1,25 @@
+' Generated from docs/architecture/c4-model.json. Run bun run --cwd apps/handoffs c4:generate.
+@startuml
+!pragma layout smetana
+!include <C4/C4_Component>
+LAYOUT_TOP_DOWN()
+skinparam defaultFontName SansSerif
+skinparam nodesep 45
+skinparam ranksep 45
+title Woodbrook content plugin — C3 — changes from 5709632
+
+Container_Boundary(woodbrook_host, "Website asset host") {
+  Component(editor_mcp_endpoint, "[ADDED] Content editor MCP endpoint", "TypeScript and MCP SDK", "Returns public field contracts and candidate reviews\nChange: Adds two read-only tools.")
+  Component(editor_document_validation, "[ADDED] Document validation", "TypeScript and Zod", "Checks candidate fields against website-derived schemas\nChange: Adds strict field preflight.")
+  Component(editor_snapshot_validation, "[ADDED] Snapshot validation", "Shared content validation", "Checks published IDs, routes and project references\nChange: Shares public identity checks.")
+  Component(mobile_sanity_factory, "Content source factory", "TypeScript", "Selects Sanity server configuration")
+  Component(editor_review_resource, "[ADDED] Content review resource", "HTML and MCP Apps SDK", "Supplies the sandboxed review card\nChange: Adds desktop and phone review.")
+}
+
+Rel(editor_mcp_endpoint, editor_document_validation, "[ADDED] Checks fields using\nChange: New editor workflow interaction.", "TypeScript")
+Rel(editor_mcp_endpoint, editor_snapshot_validation, "[ADDED] Checks routes and references using\nChange: New editor workflow interaction.", "TypeScript")
+Rel(editor_mcp_endpoint, mobile_sanity_factory, "[ADDED] Loads published identities through\nChange: New editor workflow interaction.", "Shared Sanity content source")
+Rel(editor_mcp_endpoint, editor_review_resource, "[ADDED] Serves review HTML from\nChange: New editor workflow interaction.", "MCP resources/read")
+SHOW_LEGEND()
+footer [ADDED] New; [CHANGED] Modified; [REMOVED] Retired; Unmarked = unchanged context
+@enduml

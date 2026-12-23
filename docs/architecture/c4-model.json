@@ -649,6 +649,51 @@
       "description": "Exports versioned JSON rules, examples, safe editing steps and publishing limits",
       "technology": "TypeScript and JSON",
       "parent": "laura_studio"
+    },
+    "chatgpt_service": {
+      "kind": "system",
+      "name": "ChatGPT",
+      "description": "Hosts the plugin and calls its remote tools"
+    },
+    "sanity_editor_mcp": {
+      "kind": "system",
+      "name": "Sanity MCP service",
+      "description": "Checks deployed schemas and editor permissions"
+    },
+    "woodbrook_editor_app": {
+      "kind": "container",
+      "name": "Woodbrook Content plugin",
+      "description": "Reviews content and requests editor actions in ChatGPT",
+      "technology": "ChatGPT skill and MCP App",
+      "parent": "woodbrook_system"
+    },
+    "editor_mcp_endpoint": {
+      "kind": "component",
+      "name": "Content editor MCP endpoint",
+      "description": "Returns public field contracts and candidate reviews",
+      "technology": "TypeScript and MCP SDK",
+      "parent": "woodbrook_host"
+    },
+    "editor_document_validation": {
+      "kind": "component",
+      "name": "Document validation",
+      "description": "Checks candidate fields against website-derived schemas",
+      "technology": "TypeScript and Zod",
+      "parent": "woodbrook_host"
+    },
+    "editor_snapshot_validation": {
+      "kind": "component",
+      "name": "Snapshot validation",
+      "description": "Checks published IDs, routes and project references",
+      "technology": "Shared content validation",
+      "parent": "woodbrook_host"
+    },
+    "editor_review_resource": {
+      "kind": "component",
+      "name": "Content review resource",
+      "description": "Supplies the sandboxed review card",
+      "technology": "HTML and MCP Apps SDK",
+      "parent": "woodbrook_host"
     }
   },
   "relationships": {
@@ -1321,6 +1366,66 @@
       "to": "laura_sanity",
       "label": "Exports fields, help text and agent contract to",
       "technology": "Sanity schema API over HTTPS"
+    },
+    "editor_chatgpt": {
+      "from": "news_editor",
+      "to": "chatgpt_service",
+      "technology": "ChatGPT web or mobile",
+      "label": "Edits content using"
+    },
+    "chatgpt_editor_backend": {
+      "from": "chatgpt_service",
+      "to": "woodbrook_system",
+      "technology": "MCP over HTTPS",
+      "label": "Reviews candidate content using"
+    },
+    "chatgpt_sanity_editor": {
+      "from": "chatgpt_service",
+      "to": "sanity_editor_mcp",
+      "technology": "MCP and OAuth",
+      "label": "Reads and writes as the editor using"
+    },
+    "sanity_editor_lake": {
+      "from": "sanity_editor_mcp",
+      "to": "sanity_content_lake",
+      "technology": "Sanity APIs",
+      "label": "Applies validated operations to"
+    },
+    "editor_endpoint_document": {
+      "from": "editor_mcp_endpoint",
+      "to": "editor_document_validation",
+      "technology": "TypeScript",
+      "label": "Checks fields using"
+    },
+    "editor_endpoint_snapshot": {
+      "from": "editor_mcp_endpoint",
+      "to": "editor_snapshot_validation",
+      "technology": "TypeScript",
+      "label": "Checks routes and references using"
+    },
+    "editor_endpoint_factory": {
+      "from": "editor_mcp_endpoint",
+      "to": "mobile_sanity_factory",
+      "technology": "Shared Sanity content source",
+      "label": "Loads published identities through"
+    },
+    "editor_endpoint_resource": {
+      "from": "editor_mcp_endpoint",
+      "to": "editor_review_resource",
+      "technology": "MCP resources/read",
+      "label": "Serves review HTML from"
+    },
+    "editor_plugin_host": {
+      "from": "woodbrook_editor_app",
+      "to": "woodbrook_host",
+      "label": "Requests review through ChatGPT",
+      "technology": "MCP/HTTPS"
+    },
+    "editor_plugin_sanity": {
+      "from": "woodbrook_editor_app",
+      "to": "sanity_editor_mcp",
+      "label": "Requests editor operations through ChatGPT",
+      "technology": "MCP/OAuth"
     }
   },
   "diagrams": {
@@ -2806,6 +2911,168 @@
           "laura_schema_exports_contract": {
             "status": "changed",
             "description": "The existing deployment exports the full editing contract to Sanity-only clients."
+          }
+        }
+      }
+    },
+    "woodbrook_editor_c1": {
+      "level": "C1",
+      "scope": "woodbrook_system",
+      "title": "Woodbrook content plugin \u2014 C1 \u2014 changes from 5709632",
+      "handoff": "woodbrook-chatgpt-content",
+      "source": "docs/handoffs/woodbrook-chatgpt-content/assets/c1-context.puml",
+      "elements": [
+        "news_editor",
+        "chatgpt_service",
+        "woodbrook_system",
+        "sanity_editor_mcp",
+        "sanity_content_lake"
+      ],
+      "relationships": [
+        "editor_chatgpt",
+        "chatgpt_editor_backend",
+        "chatgpt_sanity_editor",
+        "sanity_editor_lake",
+        "single_source_system_sanity"
+      ],
+      "changes": {
+        "elements": {
+          "chatgpt_service": {
+            "status": "added",
+            "description": "New editor entry point."
+          },
+          "sanity_editor_mcp": {
+            "status": "added",
+            "description": "Adds editor-owned OAuth writes."
+          },
+          "woodbrook_system": {
+            "status": "changed",
+            "description": "Adds backend content review for the ChatGPT editor workflow."
+          }
+        },
+        "relationships": {
+          "editor_chatgpt": {
+            "status": "added",
+            "description": "New editor workflow interaction."
+          },
+          "chatgpt_editor_backend": {
+            "status": "added",
+            "description": "New editor workflow interaction."
+          },
+          "chatgpt_sanity_editor": {
+            "status": "added",
+            "description": "New editor workflow interaction."
+          },
+          "sanity_editor_lake": {
+            "status": "added",
+            "description": "New editor workflow interaction."
+          }
+        }
+      }
+    },
+    "woodbrook_editor_c2": {
+      "level": "C2",
+      "scope": "woodbrook_system",
+      "title": "Woodbrook content plugin \u2014 C2 \u2014 changes from 5709632",
+      "handoff": "woodbrook-chatgpt-content",
+      "source": "docs/handoffs/woodbrook-chatgpt-content/assets/c2-containers.puml",
+      "elements": [
+        "woodbrook_editor_app",
+        "woodbrook_host",
+        "sanity_editor_mcp",
+        "sanity_content_lake"
+      ],
+      "relationships": [
+        "editor_plugin_host",
+        "editor_plugin_sanity",
+        "sanity_editor_lake",
+        "single_source_host_sanity"
+      ],
+      "changes": {
+        "elements": {
+          "woodbrook_editor_app": {
+            "status": "added",
+            "description": "Adds reviewed action requests."
+          },
+          "sanity_editor_mcp": {
+            "status": "added",
+            "description": "Adds editor-owned OAuth writes."
+          },
+          "woodbrook_host": {
+            "status": "changed",
+            "description": "Adds a read-only MCP route; public reads and asset serving stay unchanged."
+          }
+        },
+        "relationships": {
+          "editor_plugin_host": {
+            "status": "added",
+            "description": "New plugin integration."
+          },
+          "editor_plugin_sanity": {
+            "status": "added",
+            "description": "New plugin integration."
+          },
+          "sanity_editor_lake": {
+            "status": "added",
+            "description": "New plugin integration."
+          }
+        }
+      }
+    },
+    "woodbrook_editor_c3": {
+      "level": "C3",
+      "scope": "woodbrook_host",
+      "title": "Woodbrook content plugin \u2014 C3 \u2014 changes from 5709632",
+      "handoff": "woodbrook-chatgpt-content",
+      "source": "docs/handoffs/woodbrook-chatgpt-content/assets/c3-components.puml",
+      "elements": [
+        "editor_mcp_endpoint",
+        "editor_document_validation",
+        "editor_snapshot_validation",
+        "mobile_sanity_factory",
+        "editor_review_resource"
+      ],
+      "relationships": [
+        "editor_endpoint_document",
+        "editor_endpoint_snapshot",
+        "editor_endpoint_factory",
+        "editor_endpoint_resource"
+      ],
+      "changes": {
+        "elements": {
+          "editor_mcp_endpoint": {
+            "status": "added",
+            "description": "Adds two read-only tools."
+          },
+          "editor_document_validation": {
+            "status": "added",
+            "description": "Adds strict field preflight."
+          },
+          "editor_snapshot_validation": {
+            "status": "added",
+            "description": "Shares public identity checks."
+          },
+          "editor_review_resource": {
+            "status": "added",
+            "description": "Adds desktop and phone review."
+          }
+        },
+        "relationships": {
+          "editor_endpoint_document": {
+            "status": "added",
+            "description": "New editor workflow interaction."
+          },
+          "editor_endpoint_snapshot": {
+            "status": "added",
+            "description": "New editor workflow interaction."
+          },
+          "editor_endpoint_factory": {
+            "status": "added",
+            "description": "New editor workflow interaction."
+          },
+          "editor_endpoint_resource": {
+            "status": "added",
+            "description": "New editor workflow interaction."
           }
         }
       }

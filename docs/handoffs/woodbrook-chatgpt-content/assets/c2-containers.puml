@@ -1,0 +1,24 @@
+' Generated from docs/architecture/c4-model.json. Run bun run --cwd apps/handoffs c4:generate.
+@startuml
+!pragma layout smetana
+!include <C4/C4_Container>
+LAYOUT_TOP_DOWN()
+skinparam defaultFontName SansSerif
+skinparam nodesep 45
+skinparam ranksep 45
+title Woodbrook content plugin — C2 — changes from 5709632
+
+System_Ext(sanity_editor_mcp, "[ADDED] Sanity MCP service", "Checks deployed schemas and editor permissions\nChange: Adds editor-owned OAuth writes.")
+System_Ext(sanity_content_lake, "Sanity Content Lake", "Stores published community content and editor drafts")
+System_Boundary(woodbrook_system, "Woodbrook community website") {
+  Container(woodbrook_editor_app, "[ADDED] Woodbrook Content plugin", "ChatGPT skill and MCP App", "Reviews content and requests editor actions in ChatGPT\nChange: Adds reviewed action requests.")
+  Container(woodbrook_host, "[CHANGED] Website asset host", "Cloudflare Worker with Static Assets", "Serves the website and its existing read-only content endpoint\nChange: Adds a read-only MCP route; public reads and asset serving stay unchanged.")
+}
+
+Rel(woodbrook_editor_app, woodbrook_host, "[ADDED] Requests review through ChatGPT\nChange: New plugin integration.", "MCP/HTTPS")
+Rel(woodbrook_editor_app, sanity_editor_mcp, "[ADDED] Requests editor operations through ChatGPT\nChange: New plugin integration.", "MCP/OAuth")
+Rel(sanity_editor_mcp, sanity_content_lake, "[ADDED] Applies validated operations to\nChange: New plugin integration.", "Sanity APIs")
+Rel(woodbrook_host, sanity_content_lake, "Reads published content", "HTTPS/GROQ")
+SHOW_LEGEND()
+footer [ADDED] New; [CHANGED] Modified; [REMOVED] Retired; Unmarked = unchanged context
+@enduml
