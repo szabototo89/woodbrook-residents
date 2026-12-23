@@ -35,3 +35,5 @@ When I browse local events, I want dates grouped into clear near-term periods, s
 ### Not included
 
 - Calendar filtering, event submission, reminders, or changes to event publishing.
+
+Earlier dates sort from most recent to oldest, including start times on the same day. Upcoming groups retain earliest-first order.

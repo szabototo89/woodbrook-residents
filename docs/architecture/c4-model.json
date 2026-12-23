@@ -684,6 +684,13 @@
       "description": "Renders pages before deployment",
       "technology": "TanStack Start",
       "parent": "woodbrook_browser"
+    },
+    "event_timeline_order": {
+      "kind": "component",
+      "name": "Event timeline",
+      "description": "Groups events by Dublin week",
+      "technology": "TypeScript",
+      "parent": "woodbrook_browser"
     }
   },
   "relationships": {
@@ -2963,6 +2970,23 @@
           "web_prerender_renderer_pages": {
             "status": "added",
             "description": "Seeds all published pages."
+          }
+        }
+      }
+    },
+    "earlier_events_order": {
+      "level": "C3",
+      "scope": "woodbrook_browser",
+      "title": "Earlier event order \u2014 C3 \u2014 from dab4def",
+      "handoff": "earlier-events-newest-first",
+      "source": "docs/handoffs/earlier-events-newest-first/assets/c3-components.puml",
+      "elements": ["event_timeline_order"],
+      "relationships": [],
+      "changes": {
+        "elements": {
+          "event_timeline_order": {
+            "status": "changed",
+            "description": "Earlier dates now sort newest first."
           }
         }
       }

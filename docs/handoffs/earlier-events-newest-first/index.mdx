@@ -1,0 +1,86 @@
+import desktop from './assets/desktop.png';
+import mobile from './assets/mobile.png';
+import diagram from './assets/c3-components.puml?raw';
+import diagramImage from './assets/c3-components.svg';
+
+export const metadata = {
+  title: 'Earlier events newest first',
+  status: 'ready for review',
+  agent: 'codex',
+  session: '01a2a321-97e0-7a63-b403-206f7775df90',
+  worktree:
+    '/Users/tszabo/orca/workspaces/woodbrook/fix-the-sanity-issue-in-the-woodbrook',
+  branch: 'szabototo89/fix-the-sanity-issue-in-the-woodbrook',
+  commit: 'dab4defb26df2bbbfa5394487c0bb32625733ff4',
+  updatedAt: '2026-12-23T14:12:00Z',
+  summary: 'Earlier dates now show the most recent event first.',
+};
+
+## Goal
+
+Show recent past events before older events in Earlier dates.
+
+## Technical changes
+
+Baseline: `dab4defb26df2bbbfa5394487c0bb32625733ff4`. The PR records the final deployed commit.
+
+| Area          | Before                              | After                                                        | Why                                    | Code                                                 |
+| ------------- | ----------------------------------- | ------------------------------------------------------------ | -------------------------------------- | ---------------------------------------------------- |
+| Earlier dates | Oldest event appears first.         | Reverse the earlier group's sorted copy.                     | Recent past events are easier to find. | `apps/web/src/features/events/eventTimeline.ts`      |
+| Regression    | Past-event ordering lacks coverage. | Checks descending dates, same-day times and unchanged input. | Protect the requested ordering.        | `apps/web/src/features/events/eventTimeline.test.ts` |
+
+Upcoming groups retain their ascending order. No CMS data or API contracts change.
+
+## Architecture changes
+
+The Public website application's existing Event timeline groups published events by Dublin week. Only the Earlier dates presentation order changes.
+
+| Level | Change                                                        | Evidence                              |
+| ----- | ------------------------------------------------------------- | ------------------------------------- |
+| C1    | Unchanged: no people or external systems change.              | Existing Sanity source.               |
+| C2    | Unchanged: no application or store changes.                   | Existing web configuration.           |
+| C3    | Changed: Event timeline presents earlier events newest first. | Diagram below and `eventTimeline.ts`. |
+
+<PlantUmlDiagram
+  title="Earlier event ordering"
+  source={diagram}
+  image={diagramImage}
+/>
+
+Change: Earlier dates reverses its sorted events relative to `dab4def`; the component stays within the existing website.
+
+## Verification
+
+| Check                 | Result  | Evidence                                                                                                    |
+| --------------------- | ------- | ----------------------------------------------------------------------------------------------------------- |
+| TDD                   | PASS    | New regression fails before implementation; all seven timeline tests pass afterward.                        |
+| Repository build      | PASS    | `bun run build` exits 0.                                                                                    |
+| Desktop/mobile review | PASS    | Playwright compares displayed order with production Sanity timestamps at 1440×1100 and 390×844, both at 2×. |
+| C4                    | PASS    | New change-annotated source renders with local PlantUML.                                                    |
+| Handoff               | NOT RUN | Final `docs:check` and full hook results are recorded in PR #36.                                            |
+| Preview               | NOT RUN | Final preview URL and deployed commit are recorded in PR #36 after deployment.                              |
+
+## Appearance
+
+Screenshots show published production content.
+
+<AppearanceGallery
+  images={[
+    {
+      src: desktop,
+      title: 'Desktop',
+      alt: 'Earlier dates newest first on desktop',
+      description: 'Recent past events precede older events.',
+    },
+    {
+      src: mobile,
+      title: 'Mobile',
+      alt: 'Earlier dates newest first on phone',
+      description: 'The phone uses the same descending order.',
+    },
+  ]}
+/>
+
+## Next steps
+
+Review PR #36 and its refreshed preview. Production remains unchanged.

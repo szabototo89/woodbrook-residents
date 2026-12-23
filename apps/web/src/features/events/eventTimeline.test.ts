@@ -92,6 +92,25 @@ test('event timeline sorts events chronologically within each period', () => {
   ]);
 });
 
+test('earlier dates list the most recent event first, including times on the same day', () => {
+  const events = [
+    event('oldest', '2026-09-01T18:00:00.000Z'),
+    event('morning', '2026-09-06T08:00:00.000Z'),
+    event('latest', '2026-09-06T18:00:00.000Z'),
+  ];
+  const groups = groupEventsByTimeline(events, '2026-09-10T12:00:00.000Z');
+  expect(groups[0]?.events.map(({ documentId }) => documentId)).toEqual([
+    'latest',
+    'morning',
+    'oldest',
+  ]);
+  expect(events.map(({ documentId }) => documentId)).toEqual([
+    'oldest',
+    'morning',
+    'latest',
+  ]);
+});
+
 test('event timeline omits empty periods while preserving event order', () => {
   const groups = groupEventsByTimeline(
     [

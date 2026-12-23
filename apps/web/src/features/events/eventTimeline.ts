@@ -118,11 +118,14 @@ export function groupEventsByTimeline(
   );
 
   return baseGroups
-    .map((group) => ({
-      ...group,
-      events: sortedEvents.filter(
+    .map((group) => {
+      const groupEvents = sortedEvents.filter(
         (event) => periodForEvent(event) === group.id,
-      ),
-    }))
+      );
+      return {
+        ...group,
+        events: group.id === 'earlier' ? groupEvents.reverse() : groupEvents,
+      };
+    })
     .filter((group) => group.events.length > 0);
 }
