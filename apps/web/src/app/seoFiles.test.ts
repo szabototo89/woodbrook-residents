@@ -5,6 +5,7 @@ import {
   buildRobotsTxt,
   buildSitemapXml,
   collectSeoPaths,
+  collectPrerenderPages,
   createOrganizationJsonLd,
   createSiteJsonLdGraph,
   createWebsiteJsonLd,
@@ -88,6 +89,29 @@ const snapshot: ContentSnapshot = {
     },
   ],
 };
+
+test('prerender pages include every published detail beyond listing limits and exclude files', () => {
+  const events = Array.from({ length: 40 }, (_, index) => ({
+    ...snapshot.events[0]!,
+    documentId: `event-${index}`,
+    slug: `event-${index}`,
+    startsAt: index === 39 ? '' : snapshot.events[0]!.startsAt,
+  }));
+  const pages = collectPrerenderPages({ ...snapshot, events });
+
+  expect(pages).toEqual(
+    expect.arrayContaining([
+      { path: '/updates/first-update/' },
+      { path: '/projects/first-project/' },
+      { path: '/surveys/first-survey/' },
+      { path: '/local-info/first-resource/' },
+      ...events.map(({ slug }) => ({ path: `/events/${slug}/` })),
+    ]),
+  );
+  expect(pages).not.toContainEqual({
+    path: '/documents/thorntons-bin-collection-schedule-2026.pdf',
+  });
+});
 
 test('collectSeoPaths lists static routes plus every published detail slug', () => {
   const paths = collectSeoPaths(snapshot).map((entry) => entry.path);

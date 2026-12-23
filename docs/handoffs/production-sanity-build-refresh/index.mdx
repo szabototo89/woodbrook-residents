@@ -1,0 +1,99 @@
+import components from './assets/c3-components.puml?raw';
+import componentsImage from './assets/c3-components.svg';
+import desktop from './assets/desktop.png';
+import mobile from './assets/mobile.png';
+
+export const metadata = {
+  title: 'Production Sanity build refresh',
+  status: 'ready for review',
+  agent: 'codex',
+  session: '01a2a321-97e0-7a63-b403-206f7775df90',
+  worktree:
+    '/Users/tszabo/orca/workspaces/woodbrook/fix-the-sanity-issue-in-the-woodbrook',
+  branch: 'szabototo89/fix-the-sanity-issue-in-the-woodbrook',
+  commit: '57096327e989ac91ae39b0327e65aca92312658f',
+  updatedAt: '2026-12-23T13:52:00Z',
+  summary:
+    'PR #36 now renders every published detail page, including records beyond listing limits, using production Sanity content.',
+};
+
+## Goal
+
+Restore the production-data static build and refresh PR #36 for review. Keep published content unchanged and preserve the original handoff.
+
+## Technical changes
+
+Baseline: PR #36 at `bc9d0610c9d7af629c2a1eeb024729299c7c0c30`. The session starts at `57096327e989ac91ae39b0327e65aca92312658f` on main and combines both histories without rewriting commits. The PR records the final deployed commit.
+
+| Area              | Before                                                 | After                                                                   | Why                                                          | Code                                                                 |
+| ----------------- | ------------------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------- |
+| Sanity validation | Main rejects an unknown category and missing dates.    | Retains PR #36's normalization and truthful unavailable-date labels.    | Keep published records without inventing facts.              | `apps/web/src/features/content/contentSchemas.ts`, `contentDates.ts` |
+| Published routes  | Crawling misses detail links beyond a 25-item listing. | Explicit page paths cover all five published collections.               | Every sitemap page must exist in the static output.          | `apps/web/src/app/seoFiles.ts`, `apps/web/vite.config.ts`            |
+| Route regression  | No check covers collections larger than their listing. | A 40-event test includes undated records and excludes static documents. | Protect detail URLs as content grows.                        | `apps/web/src/app/seoFiles.test.ts`                                  |
+| Main integration  | PR #36 predates the latest Laura changes.              | Preserves both independent C4 model additions and all source changes.   | Refresh the existing PR without losing either branch's work. | `docs/architecture/c4-model.json`                                    |
+
+Only static build commands fetch the explicit route list. Development and static-mode unit tests keep their existing content loading. No dependencies, CMS records, production configuration or production deployments change.
+
+## Architecture changes
+
+Woodbrook is a public community information website. Its Public website application reads published documents from Sanity Content Lake. A new published route list supplies the static page renderer, which produces HTML before deployment.
+
+| Level | Change                                                                                                 | Evidence                                       |
+| ----- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| C1    | Unchanged: residents, editors and external systems retain the same roles.                              | Existing Sanity source and Worker entry point. |
+| C2    | Unchanged: the website and mobile reader use the same applications and content store.                  | `wrangler.jsonc`, `apps/mobile/lynx.config.ts` |
+| C3    | Added route selection and changed renderer input; content normalization from PR #36 remains unchanged. | Change-annotated view below.                   |
+
+<PlantUmlDiagram
+  title="Published page rendering — C3"
+  source={components}
+  image={componentsImage}
+/>
+
+Change: the renderer receives every published HTML path before crawling links; unmarked components are unchanged context relative to `bc9d061`.
+
+## Verification
+
+| Check                   | Result  | Evidence                                                                                                                           |
+| ----------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Production failure      | PASS    | Cloudflare build `18c53082-e099-4d69-9eca-cf2357471445` matches the locally reproduced category and missing-date errors.           |
+| TDD regression          | PASS    | New 40-event route test fails before implementation and passes afterward; existing normalization regressions remain intact.        |
+| Web units               | PASS    | `bun run --cwd apps/web test:unit`: 367 standard tests and two static-mode tests; coverage thresholds pass.                        |
+| Mobile units            | PASS    | `bun run --cwd apps/mobile test:unit`: 71 tests; coverage thresholds pass.                                                         |
+| Repository build        | PASS    | `bun run build` exits 0 with network access; the sandbox-only attempt could not fetch unrelated Forma content.                     |
+| Production static build | PASS    | `bun run build:static`: 100 HTML files, 88 cached data files, all internal links; 34 calendars, two undated events retained.       |
+| TypeScript              | PASS    | `bun run --cwd apps/web typecheck` exits 0.                                                                                        |
+| C4 source               | PASS    | `c4:check`; new source rendered locally using PlantUML 1.2026.9.                                                                   |
+| Handoff validation      | PASS    | `bun run --cwd apps/handoffs docs:check` validates 32 handoffs and preserves six historical exceptions.                            |
+| Preview smoke           | PASS    | Both isolated Worker previews load production content; final deployed commit and version IDs are recorded in PR #36.               |
+| Desktop/mobile review   | PASS    | Playwright: 1440×1100 at 2× and 390×844 at 3×; affected article and missing event pages load without browser errors or overflow.   |
+| cmux tab                | NOT RUN | No live cmux socket exists; the dev server runs on port 3001 because port 3000 is occupied.                                        |
+| Initial hook run        | FAIL    | One unchanged Laura contact browser test reset a selection; its isolated three-run check passes. Full retry is recorded in PR #36. |
+| Commit hooks            | NOT RUN | The final commit runs the full repository hooks; its result is recorded in PR #36.                                                 |
+
+## Appearance
+
+These screenshots use published production Sanity content. No sample records or dates were inserted. Browser observations are saved in `assets/browser-checks.json`.
+
+<AppearanceGallery
+  images={[
+    {
+      src: desktop,
+      title: 'Desktop article',
+      alt: 'Published article with unavailable date on desktop',
+      description:
+        'The affected article loads with Other and Date unavailable, without fabricating a publication date.',
+    },
+    {
+      src: mobile,
+      title: 'Mobile article',
+      alt: 'Published article with unavailable date on phone',
+      description:
+        'The same production article and source review fallback remain readable on a phone.',
+    },
+  ]}
+/>
+
+## Next steps
+
+Review PR #36 and its refreshed web/mobile previews. Their seven-day review window ends 30 December 2026; refresh them if review continues. The separate cleanup workflow's HTTP 401 requires credential rotation and is outside this web build fix.

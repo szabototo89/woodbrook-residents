@@ -1,0 +1,33 @@
+[
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1100
+    },
+    "deviceScaleFactor": 2,
+    "article": 200,
+    "undatedEvent": 200,
+    "beyondListingEvent": 200,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "deviceScaleFactor": 3,
+    "article": 200,
+    "undatedEvent": 200,
+    "beyondListingEvent": 200,
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "name": "mobile-reader",
+    "status": 200,
+    "errors": []
+  }
+]
