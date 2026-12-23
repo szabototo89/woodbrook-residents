@@ -1,0 +1,21 @@
+' Generated from docs/architecture/c4-model.json. Run bun run --cwd apps/handoffs c4:generate.
+@startuml
+!pragma layout smetana
+!include <C4/C4_Component>
+LAYOUT_TOP_DOWN()
+skinparam defaultFontName SansSerif
+skinparam nodesep 45
+skinparam ranksep 45
+title Published routes — C3 — changes from bc9d061
+
+Container_Boundary(woodbrook_browser, "Public website application") {
+  Component(flexible_content_source, "Content reader", "TypeScript and Zod", "Normalizes dates and categories in published content")
+  Component(web_prerender_pages, "[ADDED] Published route list", "TypeScript", "Selects all published HTML paths\nChange: Adds paths beyond the 25-item listing.")
+  Component(web_static_prerender, "[CHANGED] Static page renderer", "TanStack Start", "Renders pages before deployment\nChange: Adds explicit paths to crawled links.")
+}
+
+Rel(web_prerender_pages, flexible_content_source, "[ADDED] Reads published slugs from\nChange: Uses every published slug.", "Content snapshot")
+Rel(web_static_prerender, web_prerender_pages, "[ADDED] Uses page paths from\nChange: Seeds all published pages.", "Vite configuration")
+SHOW_LEGEND()
+footer [ADDED] New; [CHANGED] Modified; [REMOVED] Retired; Unmarked = unchanged context
+@enduml

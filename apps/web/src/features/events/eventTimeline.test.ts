@@ -17,6 +17,20 @@ function event(documentId: string, startsAt: string): CommunityEvent {
   };
 }
 
+test('event timeline retains undated events in a separate group', () => {
+  const groups = groupEventsByTimeline(
+    [event('unknown', ''), event('invalid', 'invalid')],
+    '2026-09-10',
+  );
+  expect(groups).toMatchObject([
+    {
+      id: 'undated',
+      title: 'Dates to be confirmed',
+      events: [{ documentId: 'unknown' }, { documentId: 'invalid' }],
+    },
+  ]);
+});
+
 test('event timeline groups Dublin event dates into this week, next week, and later', () => {
   const groups = groupEventsByTimeline(
     [
@@ -75,6 +89,25 @@ test('event timeline sorts events chronologically within each period', () => {
   ).toEqual([
     ['this-week-earlier', 'this-week-later'],
     ['later-first', 'later-second'],
+  ]);
+});
+
+test('earlier dates list the most recent event first, including times on the same day', () => {
+  const events = [
+    event('oldest', '2026-09-01T18:00:00.000Z'),
+    event('morning', '2026-09-06T08:00:00.000Z'),
+    event('latest', '2026-09-06T18:00:00.000Z'),
+  ];
+  const groups = groupEventsByTimeline(events, '2026-09-10T12:00:00.000Z');
+  expect(groups[0]?.events.map(({ documentId }) => documentId)).toEqual([
+    'latest',
+    'morning',
+    'oldest',
+  ]);
+  expect(events.map(({ documentId }) => documentId)).toEqual([
+    'oldest',
+    'morning',
+    'latest',
   ]);
 });
 

@@ -167,6 +167,12 @@ export function collectSeoPaths(snapshot: ContentSnapshot): SeoPath[] {
   return [...seen.values()].sort((a, b) => a.path.localeCompare(b.path));
 }
 
+export function collectPrerenderPages(snapshot: ContentSnapshot) {
+  return collectSeoPaths(snapshot)
+    .filter(({ path }) => path.endsWith('/'))
+    .map(({ path }) => ({ path }));
+}
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
